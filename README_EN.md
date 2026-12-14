@@ -43,7 +43,7 @@ Out of the box, most LLMs generate 3D industrial web apps that suffer from the e
 
 ---
 
-## 🎨 Visual Style Presets (5+1 Industrial Core + 8 Stylized 3D Styles)
+## 🎨 Digital Twin Visual Style Presets (5+1 Core Industrial + 6 Practical Extensions)
 
 Pick any style ID in your prompt—the agent reads [`references/07-style-presets.md`](./skills/industrial-digital-twin/references/07-style-presets.md) to lock background, palette, lighting, and tone mapping automatically (every style supports the one-click **3-Column Executive Dashboard** overlay):
 
@@ -80,24 +80,22 @@ Pick any style ID in your prompt—the agent reads [`references/07-style-presets
   </tr>
 </table>
 
-### Tier 2: 8 Stylized 3D Reference Presets
+### Tier 2: 6 Practical Digital Twin Extensions (Blueprint / Lightweight 3D / Console UI)
 
 <table>
   <tr>
-    <td width="25%" align="center"><img src="./assets/styles/isometric.jpg" width="100%" /><br/><sub><code>isometric</code></sub></td>
-    <td width="25%" align="center"><img src="./assets/styles/low-poly.jpg" width="100%" /><br/><sub><code>low-poly</code></sub></td>
-    <td width="25%" align="center"><img src="./assets/styles/cel-shading.jpg" width="100%" /><br/><sub><code>cel-shading</code></sub></td>
-    <td width="25%" align="center"><img src="./assets/styles/moebius.jpg" width="100%" /><br/><sub><code>moebius</code></sub></td>
+    <td width="33%" align="center"><img src="./assets/styles/blueprint.jpg" width="100%" /><br/><sub><b><code>blueprint</code></b> · CAD Blueprint</sub></td>
+    <td width="33%" align="center"><img src="./assets/styles/isometric.jpg" width="100%" /><br/><sub><b><code>isometric</code></b> · Isometric Diorama</sub></td>
+    <td width="33%" align="center"><img src="./assets/styles/low-poly.jpg" width="100%" /><br/><sub><b><code>low-poly</code></b> · Lightweight Low Poly</sub></td>
   </tr>
   <tr>
-    <td width="25%" align="center"><img src="./assets/styles/monument-valley.jpg" width="100%" /><br/><sub><code>monument-valley</code></sub></td>
-    <td width="25%" align="center"><img src="./assets/styles/machinarium.jpg" width="100%" /><br/><sub><code>machinarium</code></sub></td>
-    <td width="25%" align="center"><img src="./assets/styles/firewatch.jpg" width="100%" /><br/><sub><code>firewatch</code></sub></td>
-    <td width="25%" align="center"><img src="./assets/styles/voxel.jpg" width="100%" /><br/><sub><code>voxel</code></sub></td>
+    <td width="33%" align="center"><img src="./assets/styles/cel-shading.jpg" width="100%" /><br/><sub><b><code>cel-shading</code></b> · Toon Technical Outline</sub></td>
+    <td width="33%" align="center"><img src="./assets/styles/glassmorphism.jpg" width="100%" /><br/><sub><b><code>glassmorphism</code></b> · Frosted Glass HUD</sub></td>
+    <td width="33%" align="center"><img src="./assets/styles/bento.jpg" width="100%" /><br/><sub><b><code>bento</code></b> · Bento SCADA Grid</sub></td>
   </tr>
 </table>
 
-<sub>* Stylized reference thumbnails are included solely for visual style study and prompt alignment; see `references/07-style-presets.md` for full Three.js material and lighting parameters.</sub>
+<sub>* Full Three.js rendering, lighting, and CSS token mappings live in `references/07-style-presets.md`.</sub>
 
 ---
 

@@ -46,9 +46,9 @@
 
 ---
 
-## 🎨 风格预设菜单（看图点菜 · 5+1 工业核心 + 8 大创意 3D 风格）
+## 🎨 数字孪生风格菜单（看图点菜 · 5+1 工业核心 + 6 实用扩展）
 
-不只做一种工业灰！在提示词里直接报出下方 **风格编号**，AI 会自动查表 [`references/07-style-presets.md`](./skills/industrial-digital-twin/references/07-style-presets.md) 锁定背景色、色板、材质与光照参数（**所有风格均支持一键叠加「三栏商业数据大屏模式」**）：
+在提示词里直接报出下方 **风格编号**，AI 会自动查表 [`references/07-style-presets.md`](./skills/industrial-digital-twin/references/07-style-presets.md) 锁定背景色、色板、材质与光照参数（**所有风格均支持一键叠加「三栏商业数据大屏模式」**）：
 
 ### 第一层：工业数字孪生 5 大实测风格（全自有作品实拍）
 
@@ -95,48 +95,40 @@
   </tr>
 </table>
 
-### 第二层：8 大创意 3D 风格参考（概念展示 / 风格化表达一键切换）
+### 第二层：6 大数字孪生实用扩展风格（工程蓝图 / 轻量渲染 / 现代控制台 UI）
 
 <table>
   <tr>
-    <td width="25%" align="center" valign="top">
-      <img src="./assets/styles/isometric.jpg" alt="等距微缩" width="100%" />
-      <br/><sub><b><code>isometric</code></b><br/>等距微缩 Diorama</sub>
+    <td width="33%" align="center" valign="top">
+      <img src="./assets/styles/blueprint.jpg" alt="工程蓝图风" width="100%" />
+      <br/><sub><b><code>blueprint</code> 工程图纸 / CAD 蓝图</b><br/>设备原理拆解 · 精准轮廓线 · 管网透视</sub>
     </td>
-    <td width="25%" align="center" valign="top">
-      <img src="./assets/styles/low-poly.jpg" alt="低多边形" width="100%" />
-      <br/><sub><b><code>low-poly</code></b><br/>低多边形棱角</sub>
+    <td width="33%" align="center" valign="top">
+      <img src="./assets/styles/isometric.jpg" alt="等距微缩风" width="100%" />
+      <br/><sub><b><code>isometric</code> 等距微缩沙盘</b><br/>45° 正交无畸变 · 园区规划 · 楼宇分层</sub>
     </td>
-    <td width="25%" align="center" valign="top">
-      <img src="./assets/styles/cel-shading.jpg" alt="三渲二" width="100%" />
-      <br/><sub><b><code>cel-shading</code></b><br/>三渲二漫画描边</sub>
-    </td>
-    <td width="25%" align="center" valign="top">
-      <img src="./assets/styles/moebius.jpg" alt="莫比斯清线" width="100%" />
-      <br/><sub><b><code>moebius</code></b><br/>莫比斯清线平涂</sub>
+    <td width="33%" align="center" valign="top">
+      <img src="./assets/styles/low-poly.jpg" alt="低多边形轻量风" width="100%" />
+      <br/><sub><b><code>low-poly</code> 低多边形轻量风</b><br/>低配/移动端 60fps 极速渲染 · 明快色块</sub>
     </td>
   </tr>
   <tr>
-    <td width="25%" align="center" valign="top">
-      <img src="./assets/styles/monument-valley.jpg" alt="纪念碑谷风格" width="100%" />
-      <br/><sub><b><code>monument-valley</code></b><br/>纪念碑谷极简几何</sub>
+    <td width="33%" align="center" valign="top">
+      <img src="./assets/styles/cel-shading.jpg" alt="三渲二描边风" width="100%" />
+      <br/><sub><b><code>cel-shading</code> 三渲二工业描边</b><br/>工艺科普视频 · 阶梯明暗 · 清晰结构线</sub>
     </td>
-    <td width="25%" align="center" valign="top">
-      <img src="./assets/styles/machinarium.jpg" alt="机械迷城风格" width="100%" />
-      <br/><sub><b><code>machinarium</code></b><br/>机械迷城手绘工业</sub>
+    <td width="33%" align="center" valign="top">
+      <img src="./assets/styles/glassmorphism.jpg" alt="玻璃拟态 UI" width="100%" />
+      <br/><sub><b><code>glassmorphism</code> 玻璃拟态 UI</b><br/>高透磨砂悬浮面板 · 适配浅色洁净车间</sub>
     </td>
-    <td width="25%" align="center" valign="top">
-      <img src="./assets/styles/firewatch.jpg" alt="看火人风格" width="100%" />
-      <br/><sub><b><code>firewatch</code></b><br/>看火人分层剪影</sub>
-    </td>
-    <td width="25%" align="center" valign="top">
-      <img src="./assets/styles/voxel.jpg" alt="体素风格" width="100%" />
-      <br/><sub><b><code>voxel</code></b><br/>体素方块世界</sub>
+    <td width="33%" align="center" valign="top">
+      <img src="./assets/styles/bento.jpg" alt="Bento 网格看板 UI" width="100%" />
+      <br/><sub><b><code>bento</code> Bento 网格看板 UI</b><br/>现代模块化 SCADA / MES 数据驾驶舱</sub>
     </td>
   </tr>
 </table>
 
-<sub>* 创意风格参考图仅用于视觉风格学习与 AI 方向对齐参考；完整色板与 Three.js 参数见 `references/07-style-presets.md`。</sub>
+<sub>* 全部风格均精确映射为 Three.js 材质/光照/相机与 CSS 参数，详见 `references/07-style-presets.md`。</sub>
 
 ---
 
