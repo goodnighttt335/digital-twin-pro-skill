@@ -27,7 +27,7 @@ license: MIT
 5. **交付形态与风格**：
    - **路线 A（零安装快速演示 / 国模单文件首选）**：单文件 HTML（直接基于 `templates/singlefile-starter.html` 改造，双击浏览器即可运行）。
    - **路线 B（完整工程化项目）**：`Vite + React 19 + TypeScript + Zustand + 原生 Three.js`（支持多车间路由、三档 LOD、自动化单测与 GitHub Pages 一键部署）。
-   - **视觉预设**：默认「高密度写实 PBR 工业风（推荐）」，可一键开启「商业数据驾驶舱大屏模式」。
+   - **视觉预设（见 `references/07-style-presets.md`）**：默认 `Style A`（高密度写实 PBR 工业风），可选 `Style B`（深石墨工业科普）、`Style C`（微缩沙盘）、`Style D`（昼夜中控原位透视）、`Style E`（宏观调度），以及 8 大创意 3D 风格（`isometric` / `low-poly` / `cel-shading` / `moebius` 等）；均可叠加「一键商业大屏模式」。
 
 ---
 
@@ -38,6 +38,7 @@ license: MIT
 | 当前阶段 | 必读参考文档 | 直接复用的模板 / 工具 |
 | :--- | :--- | :--- |
 | 视觉、材质、打光、防闪烁 | `references/01-visual-pbr-anti-plastic.md` | `templates/surfaces.ts` |
+| 多风格预设与色板查表（5 工业 + 8 创意 3D + 6 UI） | `references/07-style-presets.md` | `assets/styles/`（视觉参考） |
 | 厂房布局、破除白盒、工业密度 | `references/02-scene-layout-3-layers.md` | `templates/industrialProps.ts` |
 | 纯函数仿真、节拍推导、防穿模 | `references/03-pure-sim-and-kinematics.md` | `templates/simClock.ts` |
 | 全屏 UI、悬浮标牌、爆炸/透视/演练/大屏 | `references/04-ui-hud-and-interactions.md` | `templates/stationTags.ts` |

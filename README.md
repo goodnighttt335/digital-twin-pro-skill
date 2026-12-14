@@ -46,6 +46,100 @@
 
 ---
 
+## 🎨 风格预设菜单（看图点菜 · 5+1 工业核心 + 8 大创意 3D 风格）
+
+不只做一种工业灰！在提示词里直接报出下方 **风格编号**，AI 会自动查表 [`references/07-style-presets.md`](./skills/industrial-digital-twin/references/07-style-presets.md) 锁定背景色、色板、材质与光照参数（**所有风格均支持一键叠加「三栏商业数据大屏模式」**）：
+
+### 第一层：工业数字孪生 5 大实测风格（全自有作品实拍）
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/ev-assembly.jpg" alt="Style A 高密度写实 PBR 工业风" width="100%" />
+      <br/>
+      <b><code>Style A</code> 高密度写实 PBR（默认）</b><br/>
+      <sub>浅灰基底 + 深炭钢构 + 70/20/10 工业色 · 制造车间/甲方最买账</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/dashui-factory.jpg" alt="Style B 深石墨工业科普风" width="100%" />
+      <br/>
+      <b><code>Style B</code> 深石墨工业科普风</b><br/>
+      <sub>深石墨底 + 工业橙 + 拉丝不锈钢 · 单机拆解/产线科普/爆款短视频</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/smart-farm.jpg" alt="Style C 风格化写实微缩沙盘风" width="100%" />
+      <br/>
+      <b><code>Style C</code> 风格化微缩沙盘风</b><br/>
+      <sub>暖阳冷影 + 去炫光哑光 · 智慧农业/生态园区/规划经营沙盘</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/refinery.jpg" alt="Style D 昼夜中控原位透视风" width="100%" />
+      <br/>
+      <b><code>Style D</code> 昼夜中控 · 原位透视</b><br/>
+      <sub>昼夜切换 + 暖橙夜航 + 原位透明剖切 · 化工/炼油/能源重工</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/volt-port.jpg" alt="Style E 宏观全屏调度风" width="100%" />
+      <br/>
+      <b><code>Style E</code> 宏观全屏调度风</b><br/>
+      <sub>大尺度俯视 + 多车 A* 路网调度 · 自动化港口/物流园区</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/biw-stamping-welding.jpg" alt="Style A+ 冲压焊装与三档LOD" width="100%" />
+      <br/>
+      <b><code>+ Dashboard</code> 一键商业大屏</b><br/>
+      <sub>任意风格一键叠加三栏驾驶舱（科技蓝 / 生态墨绿）· 政企汇报神器</sub>
+    </td>
+  </tr>
+</table>
+
+### 第二层：8 大创意 3D 风格参考（概念展示 / 风格化表达一键切换）
+
+<table>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <img src="./assets/styles/isometric.jpg" alt="等距微缩" width="100%" />
+      <br/><sub><b><code>isometric</code></b><br/>等距微缩 Diorama</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="./assets/styles/low-poly.jpg" alt="低多边形" width="100%" />
+      <br/><sub><b><code>low-poly</code></b><br/>低多边形棱角</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="./assets/styles/cel-shading.jpg" alt="三渲二" width="100%" />
+      <br/><sub><b><code>cel-shading</code></b><br/>三渲二漫画描边</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="./assets/styles/moebius.jpg" alt="莫比斯清线" width="100%" />
+      <br/><sub><b><code>moebius</code></b><br/>莫比斯清线平涂</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <img src="./assets/styles/monument-valley.jpg" alt="纪念碑谷风格" width="100%" />
+      <br/><sub><b><code>monument-valley</code></b><br/>纪念碑谷极简几何</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="./assets/styles/machinarium.jpg" alt="机械迷城风格" width="100%" />
+      <br/><sub><b><code>machinarium</code></b><br/>机械迷城手绘工业</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="./assets/styles/firewatch.jpg" alt="看火人风格" width="100%" />
+      <br/><sub><b><code>firewatch</code></b><br/>看火人分层剪影</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <img src="./assets/styles/voxel.jpg" alt="体素风格" width="100%" />
+      <br/><sub><b><code>voxel</code></b><br/>体素方块世界</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>* 创意风格参考图仅用于视觉风格学习与 AI 方向对齐参考；完整色板与 Three.js 参数见 `references/07-style-presets.md`。</sub>
+
+---
+
 ## ⚡ 普通 AI 直出 vs 加载 Digital Twin Pro Skill
 
 | 维度 | ❌ 普通 AI / 国模直出 | ✅ 加载 Digital Twin Pro Skill |

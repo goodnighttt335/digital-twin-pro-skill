@@ -43,6 +43,64 @@ Out of the box, most LLMs generate 3D industrial web apps that suffer from the e
 
 ---
 
+## 🎨 Visual Style Presets (5+1 Industrial Core + 8 Stylized 3D Styles)
+
+Pick any style ID in your prompt—the agent reads [`references/07-style-presets.md`](./skills/industrial-digital-twin/references/07-style-presets.md) to lock background, palette, lighting, and tone mapping automatically (every style supports the one-click **3-Column Executive Dashboard** overlay):
+
+### Tier 1: Production Industrial Styles (Real Showcase)
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/ev-assembly.jpg" alt="Style A Photorealistic PBR Industrial" width="100%" />
+      <br/><sub><b><code>Style A</code> PBR Industrial (Default)</b><br/>70/20/10 palette · charcoal steel · NeutralToneMapping</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/dashui-factory.jpg" alt="Style B Dark Graphite Tech" width="100%" />
+      <br/><sub><b><code>Style B</code> Dark Graphite Tech</b><br/>Graphite canvas · industrial orange · brushed steel</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/smart-farm.jpg" alt="Style C Stylized Diorama Sandbox" width="100%" />
+      <br/><sub><b><code>Style C</code> Miniature Sandbox</b><br/>Warm sun / cool shadow · matte non-glare diorama</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/refinery.jpg" alt="Style D Day/Night X-Ray Control" width="100%" />
+      <br/><sub><b><code>Style D</code> Day/Night X-Ray</b><br/>In-place shell cutaway · warm night lighting</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/volt-port.jpg" alt="Style E Macro Fleet Dispatch" width="100%" />
+      <br/><sub><b><code>Style E</code> Macro Dispatch</b><br/>Top-down logistics · 36+ A* fleet routing</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/showcase/biw-stamping-welding.jpg" alt="Dashboard Mode Overlay" width="100%" />
+      <br/><sub><b><code>+ Dashboard</code> Executive Overlay</b><br/>One-click 3-column SCADA cockpit (Blue / Emerald)</sub>
+    </td>
+  </tr>
+</table>
+
+### Tier 2: 8 Stylized 3D Reference Presets
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="./assets/styles/isometric.jpg" width="100%" /><br/><sub><code>isometric</code></sub></td>
+    <td width="25%" align="center"><img src="./assets/styles/low-poly.jpg" width="100%" /><br/><sub><code>low-poly</code></sub></td>
+    <td width="25%" align="center"><img src="./assets/styles/cel-shading.jpg" width="100%" /><br/><sub><code>cel-shading</code></sub></td>
+    <td width="25%" align="center"><img src="./assets/styles/moebius.jpg" width="100%" /><br/><sub><code>moebius</code></sub></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center"><img src="./assets/styles/monument-valley.jpg" width="100%" /><br/><sub><code>monument-valley</code></sub></td>
+    <td width="25%" align="center"><img src="./assets/styles/machinarium.jpg" width="100%" /><br/><sub><code>machinarium</code></sub></td>
+    <td width="25%" align="center"><img src="./assets/styles/firewatch.jpg" width="100%" /><br/><sub><code>firewatch</code></sub></td>
+    <td width="25%" align="center"><img src="./assets/styles/voxel.jpg" width="100%" /><br/><sub><code>voxel</code></sub></td>
+  </tr>
+</table>
+
+<sub>* Stylized reference thumbnails are included solely for visual style study and prompt alignment; see `references/07-style-presets.md` for full Three.js material and lighting parameters.</sub>
+
+---
+
 ## Quick Start
 
 ```bash
