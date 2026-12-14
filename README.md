@@ -9,7 +9,7 @@
 [![Three.js](https://img.shields.io/badge/Engine-Native_Three.js-252c33.svg)](#核心技术栈)
 [![Models](https://img.shields.io/badge/Works_With-Claude_%7C_Cursor_%7C_Antigravity_%7C_DeepSeek_%7C_Qwen-1d6fb8.svg)](#快速安装与使用)
 
-[简体中文](./README.md) · [English](./README_EN.md) · [网页端国模零代码提示词](./prompts/01_通用五项填空_四阶段提示词.md) · [🎮 在线试玩 Demo（具身机械臂）](https://goodnighttt335.github.io/demos/arm-vlm/)
+[简体中文](./README.md) · [English](./README_EN.md) · [网页端国模零代码提示词](./prompts/01_通用五项填空_四阶段提示词.md)
 
 <br/>
 
@@ -40,7 +40,7 @@
 - 💥 **疯狂穿模与瞬移**：工件重叠打架、机械臂抓空气、切一下倍速或切后台再回来零件直接飞出厂房；
 - 📊 **假随机 KPI 与叠罗汉标签**：看板数字每秒 `Math.random()` 乱跳，工位悬浮标签在斜视角叠成一团。
 
-**`Digital Twin Pro Skill`** 提炼自 **20+ 个完整工业级 3D 数字孪生实战项目**（包含 47 万播放爆款《大水工厂》、全厂四车间《智慧汽车总装车间》、自动化集装箱港口、未来智慧农场、具身机械臂 VLM、立库与超级炼油厂），把经过千锤百炼的 **PBR 工业审美、三层生态预制件库、纯函数防穿模架构、高转化交互与自动化红线质检器** 打包成一套标准 Agent Skill。
+**`Digital Twin Pro Skill`** 提炼自 **20+ 个完整工业级 3D 数字孪生实战项目**（包含 47 万播放爆款《大水工厂》、全厂四车间《智慧汽车总装车间》、自动化集装箱港口、未来智慧农场、立库与超级炼油厂），把经过千锤百炼的 **PBR 工业审美、三层生态预制件库、纯函数防穿模架构、高转化交互与自动化红线质检器** 打包成一套标准 Agent Skill。
 
 **它不是空泛的 Prompt，而是「确定性工业代码模板 + 硬红线规范 + 自动化质检脚本」的完整武器库——哪怕用轻量国模，也能照着模板和门禁稳出高级工业大片。**
 
@@ -187,16 +187,10 @@ node skills/industrial-digital-twin/scripts/record_virtual_clock.mjs \
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <img src="./assets/showcase/arm-vlm.jpg" alt="具身机械臂 VLM 仿真" width="100%" />
+    <td colspan="2" align="center" valign="top">
+      <img src="./assets/showcase/refinery.jpg" alt="临海超级炼油厂数字孪生" width="66%" />
       <br/>
-      <b>5. 具身机械臂 VLM 仿真 · <a href="https://goodnighttt335.github.io/demos/arm-vlm/">🎮 点击在线试玩</a></b><br/>
-      <sub>6-DOF 解析逆运动学（IK）· 多模态 VLM 抓取规划 · 528KB 零 CDN 单包 GitHub Pages 静态部署样板</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./assets/showcase/refinery.jpg" alt="临海超级炼油厂数字孪生" width="100%" />
-      <br/>
-      <b>6. 临海超级炼油厂（昼夜中控与原位透视）</b><br/>
+      <b>5. 临海超级炼油厂（昼夜中控与原位透视）</b><br/>
       <sub>厂区与内部同场景原位外壳透视 · 工艺支路单线高亮 · 知识板交互 · 昼夜中控与夜航模式</sub>
     </td>
   </tr>

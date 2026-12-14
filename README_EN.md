@@ -8,7 +8,7 @@
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md_Standard-1f9d55.svg)](#quick-start)
 [![Three.js](https://img.shields.io/badge/Engine-Native_Three.js-252c33.svg)](#repository-layout)
 
-[简体中文](./README.md) · [English](./README_EN.md) · [🎮 Live Demo (Robotic Arm VLM)](https://goodnighttt335.github.io/demos/arm-vlm/)
+[简体中文](./README.md) · [English](./README_EN.md)
 
 <br/>
 
@@ -39,7 +39,7 @@ Out of the box, most LLMs generate 3D industrial web apps that suffer from the e
 - **Clipping & teleporting animations** (frame-accumulated `x += v * dt` logic that explodes on tab switch or speed changes);
 - **Fake random KPIs & overlapping labels** (`Math.random()` dashboard numbers and unreadable floating tags).
 
-**Digital Twin Pro Skill** distills 20+ production 3D digital twin projects (bottling plants, automotive stamping/welding/paint/EV assembly shops, automated container ports, smart farms, robotic arms, and refineries) into a deterministic **Agent Skill (`SKILL.md` + references + copy-paste TypeScript prefabs + automated audit & verification scripts)**.
+**Digital Twin Pro Skill** distills 20+ production 3D digital twin projects (bottling plants, automotive stamping/welding/paint/EV assembly shops, automated container ports, smart farms, and refineries) into a deterministic **Agent Skill (`SKILL.md` + references + copy-paste TypeScript prefabs + automated audit & verification scripts)**.
 
 ---
 
@@ -126,16 +126,10 @@ VERIFY_MUTATE=1 node skills/industrial-digital-twin/scripts/verify_sim_template.
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <img src="./assets/showcase/arm-vlm.jpg" alt="Embodied Robotic Arm VLM" width="100%" />
+    <td colspan="2" align="center" valign="top">
+      <img src="./assets/showcase/refinery.jpg" alt="Coastal Oil Refinery Digital Twin" width="66%" />
       <br/>
-      <b>5. Embodied 6-DOF Arm VLM · <a href="https://goodnighttt335.github.io/demos/arm-vlm/">🎮 Live Demo</a></b><br/>
-      <sub>Analytical 6-DOF IK · multimodal VLM planning · 528KB zero-CDN static bundle on GitHub Pages</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./assets/showcase/refinery.jpg" alt="Coastal Oil Refinery Digital Twin" width="100%" />
-      <br/>
-      <b>6. Coastal Super Refinery</b><br/>
+      <b>5. Coastal Super Refinery</b><br/>
       <sub>In-place X-ray shell cutaway · process branch highlighting · day/night control room mode</sub>
     </td>
   </tr>
