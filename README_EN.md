@@ -8,7 +8,7 @@
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md_Standard-1f9d55.svg)](#quick-start)
 [![Three.js](https://img.shields.io/badge/Engine-Native_Three.js-252c33.svg)](#repository-layout)
 
-[简体中文](./README.md) · [English](./README_EN.md)
+[简体中文](./README.md) · [English](./README_EN.md) · **[🏛️ Live 3D Exhibition (Play 4 Real Digital Twin Factories)](https://goodnighttt335.github.io/digital-twin-showcase/)**
 
 <br/>
 

@@ -9,7 +9,7 @@
 [![Three.js](https://img.shields.io/badge/Engine-Native_Three.js-252c33.svg)](#核心技术栈)
 [![Models](https://img.shields.io/badge/Works_With-Claude_%7C_Cursor_%7C_Antigravity_%7C_DeepSeek_%7C_Qwen-1d6fb8.svg)](#快速安装与使用)
 
-[简体中文](./README.md) · [English](./README_EN.md) · [网页端国模零代码提示词](./prompts/01_通用五项填空_四阶段提示词.md)
+[简体中文](./README.md) · [English](./README_EN.md) · [网页端国模零代码提示词](./prompts/01_通用五项填空_四阶段提示词.md) · **[🏛️ 良夜数字孪生展馆（4 座实时 3D 工厂在线试玩）](https://goodnighttt335.github.io/digital-twin-showcase/)**
 
 <br/>
 
