@@ -42,7 +42,7 @@
 
 **`Digital Twin Pro Skill`** 提炼自 **20+ 个完整工业级 3D 数字孪生实战项目**（包含 47 万播放爆款《大水工厂》、全厂四车间《智慧汽车总装车间》、自动化集装箱港口、未来智慧农场、立库与超级炼油厂），把经过千锤百炼的 **PBR 工业审美、三层生态预制件库、纯函数防穿模架构、高转化交互与自动化红线质检器** 打包成一套标准 Agent Skill。
 
-**它不是空泛的 Prompt，而是「确定性工业代码模板 + 硬红线规范 + 自动化质检脚本」的完整武器库——哪怕用轻量国模，也能照着模板和门禁稳出高级工业大片。**
+**它不是空泛的 Prompt，而是「确定性工业代码模板 + 硬红线规范 + 自动化质检脚本」的完整武器库——代表作展示创作方法，当前可复现样例为四工位输送线，尚未做跨模型效果基准。**
 
 ---
 
@@ -207,7 +207,7 @@ digital-twin-pro-skill/
     │   └── singlefile-starter.html            # 双击即跑的单文件工业数字孪生起步模板
     └── scripts/                           # Tier 3 确定性自动化门禁与录屏工具
         ├── audit_twin.mjs                     # 静态红线巡检器（自动抓塑料材质/赛博蓝/R3F/负dt/假KPI）
-        ├── verify_sim_template.mjs            # 纯函数仿真千次采样防穿模 + 变异测试模板
+        ├── verify_sim_template.mjs            # 真实入口采样检查（离散线）
         └── record_virtual_clock.mjs           # Playwright 虚拟时钟 60fps 确定性无头录屏脚本
 ```
 
@@ -215,20 +215,27 @@ digital-twin-pro-skill/
 
 ## 🛠️ 内置自动化工具实测用法
 
-### 1. 红线质检器（专治国模写歪）
+### 1. 可复现的四工位示例
+
+使用 Node 22.18+ 和 npm。在仓库根目录执行，原始 HTML 需要 CDN，打包后可断网打开。
+
 ```bash
-node skills/industrial-digital-twin/scripts/audit_twin.mjs ./src
-# 自动检测 ACESFilmic / clearcoat / 半金属 / R3F混跑 / Math.random假KPI / 缺dt钳位 / Shader NaN 等
-# 0 ERROR 返回退出码 0，存在红线违规自动阻断交付！
+cd skills/industrial-digital-twin
+npm ci
+npm test
+npm run offline
+npx playwright install chromium
+npm run browser
 ```
 
-### 2. 纯函数防穿模与变异测试
-```bash
-# 常规 1200 时刻全量断言（间距、连续性、状态单调、计数守恒）
-node skills/industrial-digital-twin/scripts/verify_sim_template.mjs
+### 2. 验收自己的工程
 
-# 变异测试（故意改坏速度，验证断言能精准拦截）
-VERIFY_MUTATE=1 node skills/industrial-digital-twin/scripts/verify_sim_template.mjs
+在 Skill 目录用实际项目路径执行下列命令。[验收契约与局限](skills/industrial-digital-twin/references/08-validation.md) 包含输出格式及适用范围。
+
+```bash
+node scripts/audit_twin.mjs /path/to/project/src
+node scripts/verify_sim_template.mjs --entry /path/to/project/src/sim.mjs
+cd ../..
 ```
 
 ### 3. 虚拟时钟 60fps 丝滑录屏（无视电脑卡顿与后台暂停）

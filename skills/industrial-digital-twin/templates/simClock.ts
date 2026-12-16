@@ -17,7 +17,7 @@ export interface SimClockSnapshot {
 
 /**
  * 确定性双时钟：
- * - simTime 驱动全部产线逻辑（支持暂停/Seek/倍速/故障降速60%/急停0.6s刹停/2.5s S曲线爬坡）
+ * - simTime 驱动全部产线逻辑（支持暂停/Seek/倍速/故障降至60%/急停0.6s刹停/2.5s S曲线爬坡）
  * - wallTime 匀速推进（保证急停时报警安灯依然闪烁）
  * - dt 严格夹紧在 [0, 0.1] 秒，彻底杜绝后台切回或首帧负值导致的动画崩塌
  */
@@ -26,10 +26,11 @@ export class SimClock {
   public wallTime = 0;
   public playing = true;
   public speedMult = 1.0;
-  public lineState: LineState = 'RUNNING';
+  private lineState: LineState = 'RUNNING';
   public pauseReason: string | null = null;
 
   private effectiveRate = 1.0;
+  private rampStart = 0;
   private rampElapsed = 0;
   private readonly estopDecelSec = 0.6;
   private readonly rampUpSec = 2.5;
@@ -49,7 +50,7 @@ export class SimClock {
       this.rampElapsed += dt;
       const u = Math.min(1, this.rampElapsed / this.rampUpSec);
       // 平滑 S 曲线爬坡回额定速度
-      this.effectiveRate = u * u * (3 - 2 * u);
+      this.effectiveRate = this.rampStart + (1 - this.rampStart) * u * u * (3 - 2 * u);
       if (u >= 1) {
         this.lineState = 'RUNNING';
         this.effectiveRate = 1.0;
@@ -73,7 +74,7 @@ export class SimClock {
   }
 
   triggerAlarmSlow(): void {
-    this.lineState = 'ALARM_SLOW';
+    if (this.lineState === 'RUNNING') this.lineState = 'ALARM_SLOW';
   }
 
   triggerEstop(): void {
@@ -81,6 +82,9 @@ export class SimClock {
   }
 
   resetAndRampUp(): void {
+    if (this.lineState !== 'ESTOP' && this.lineState !== 'ALARM_SLOW') return;
+    if (this.lineState === 'ESTOP' && this.effectiveRate > 1e-9) return;
+    this.rampStart = this.effectiveRate;
     this.lineState = 'RAMP_UP';
     this.rampElapsed = 0;
     this.playing = true;
@@ -139,27 +143,50 @@ export class LiveWsAdapter implements DataSourceAdapter {
   private ws: WebSocket | null = null;
   private latest: TelemetryPayload | null = null;
 
-  constructor(private readonly url: string) {}
+  private readonly url: string;
+  private readonly maxAgeMs: number;
+
+  // Contract: epoch milliseconds, OEE percent, absolute counters.
+  constructor(url: string, maxAgeMs = 5000) {
+    if (!Number.isFinite(maxAgeMs) || maxAgeMs <= 0) throw Error('Invalid maxAgeMs');
+    this.url = url;
+    this.maxAgeMs = maxAgeMs;
+  }
 
   connect(): void {
     if (typeof WebSocket === 'undefined') return;
-    this.ws = new WebSocket(this.url);
-    this.ws.onmessage = (ev) => {
-      try {
-        const parsed = JSON.parse(String(ev.data)) as Omit<TelemetryPayload, 'source'>;
-        this.latest = { ...parsed, source: 'live' };
-      } catch {
-        // 忽略非法帧，保持上一帧有效遥测
-      }
+    this.disconnect();
+    const socket = new WebSocket(this.url);
+    this.ws = socket;
+    socket.onclose = socket.onerror = () => {
+      if (this.ws === socket) this.disconnect();
+    };
+    socket.onmessage = (ev) => {
+      if (this.ws !== socket) return;
+      let p;
+      try { p = JSON.parse(String(ev.data)); } catch { return; }
+      if (!p || !Number.isSafeInteger(p.timestamp) || p.timestamp > Date.now() ||
+          Date.now() - p.timestamp > this.maxAgeMs ||
+          (this.latest && p.timestamp <= this.latest.timestamp) ||
+          !Number.isFinite(p.oee) || p.oee < 0 || p.oee > 100 ||
+          ![p.goodCount, p.ngCount].every(n => Number.isSafeInteger(n) && n >= 0) ||
+          !p.stationStatuses || typeof p.stationStatuses !== 'object' ||
+          Array.isArray(p.stationStatuses) ||
+          !Object.values(p.stationStatuses).every(s =>
+            typeof s === 'string' && ['RUNNING','TESTING','TRANSFER','FAULT'].includes(s))) return;
+      this.latest = { ...p, source: 'live' };
     };
   }
 
   disconnect(): void {
-    this.ws?.close();
+    const socket = this.ws;
     this.ws = null;
+    this.latest = null;
+    socket?.close();
   }
 
   getLatest(): TelemetryPayload | null {
+    if (!this.latest || Date.now() - this.latest.timestamp > this.maxAgeMs) return null;
     return this.latest;
   }
 }

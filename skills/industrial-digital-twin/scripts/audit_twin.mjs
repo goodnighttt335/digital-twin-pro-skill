@@ -3,8 +3,9 @@
  * Industrial Digital Twin Pro — 静态红线巡检器 (audit_twin.mjs)
  * 专治弱模型 / 国模在 3D 数字孪生开发中最高频的 10 类致命问题。
  * 用法：node scripts/audit_twin.mjs <目标源码目录或单文件>
- * 退出码：0 = 无 ERROR（允许交付），1 = 存在红线违规（必须修复）
+ * 退出码：0 = 无 ERROR（仅静态检查），1 = 存在红线违规（必须修复）
  */
+import ts from 'typescript';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -33,9 +34,9 @@ function collectFiles(p, out = []) {
 const RULES = [
   {
     id: 'ANTI_PLASTIC_ACES',
-    level: 'ERROR',
+    level: 'WARN',
     regex: /ACESFilmicToneMapping/g,
-    msg: '检测到 ACESFilmicToneMapping（会把工业白板压灰、安全黄压脏），请改为 THREE.NeutralToneMapping（曝光 0.82~0.88）。',
+    msg: '检测到 ACESFilmicToneMapping，请按场景检查白板与安全黄曝光。',
   },
   {
     id: 'ANTI_PLASTIC_CLEARCOAT',
@@ -54,12 +55,6 @@ const RULES = [
     level: 'ERROR',
     regex: /@react-three\/fiber/g,
     msg: '检测到 @react-three/fiber，大型工业孪生请使用原生 Three.js + React/Zustand 解耦架构，避免双循环与状态污染。',
-  },
-  {
-    id: 'NO_RANDOM_KPI',
-    level: 'ERROR',
-    regex: /(oee|yield|count|output|rate|temp|pressure)[^\n]{0,40}Math\.random\s*\(/gi,
-    msg: '检测到疑似用 Math.random() 伪造产线 KPI 数据！所有看板数据必须由纯函数仿真确定性算出。',
   },
   {
     id: 'NO_CYBER_NEON_BG',
@@ -90,8 +85,59 @@ if (files.length === 0) {
 let allCode = '';
 const findings = [];
 
+// Syntax-aware checks cover local assignments, not cross-module flows.
+function inspect(text, file) {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  const assignments = [];
+  function walk(node) {
+    if ((ts.isVariableDeclaration(node) || ts.isPropertyAssignment(node) ||
+         ts.isPropertyDeclaration(node)) && node.initializer) {
+      assignments.push([node.name, node.initializer]);
+    } else if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+      assignments.push([node.left, node.right]);
+    }
+    ts.forEachChild(node, walk);
+  }
+  walk(source);
+  const tainted = new Set();
+  function random(node) {
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 'Math.random') return true;
+    if (ts.isIdentifier(node) && tainted.has(node.text)) return true;
+    return ts.forEachChild(node, random);
+  }
+  // Resolve simple local aliases. Complex expressions still need runtime tests.
+  for (let pass=0; pass<assignments.length; pass++) {
+    const size = tainted.size;
+    for (const [name, value] of assignments) {
+      if (ts.isIdentifier(name) && random(value)) tainted.add(name.text);
+    }
+    if (size === tainted.size) break;
+  }
+  for (const [name, value] of assignments) {
+    if (/(oee|yield|count|output|rate|temp|pressure)/i.test(name.getText(source)) && random(value)) {
+      findings.push({id:'NO_RANDOM_KPI',level:'ERROR',file,
+        line:source.getLineAndCharacterOfPosition(name.getStart(source)).line+1,
+        msg:'KPI expression references Math.random() directly or via a local alias.'});
+    }
+  }
+  const scan = ts.createScanner(ts.ScriptTarget.Latest,false,ts.LanguageVariant.Standard,text);
+  const chars = text.split('');
+  for (let token=scan.scan(); token!==ts.SyntaxKind.EndOfFileToken; token=scan.scan()) {
+    if (token===ts.SyntaxKind.SingleLineCommentTrivia || token===ts.SyntaxKind.MultiLineCommentTrivia) {
+      for(let i=scan.getTokenPos(); i<scan.getTextPos(); i++) if(chars[i]!=='\n') chars[i]=' ';
+    }
+  }
+  return chars.join('');
+}
+
 for (const file of files) {
-  const code = fs.readFileSync(file, 'utf8');
+  const raw = fs.readFileSync(file, 'utf8');
+  const code = file.endsWith('.html')
+    ? raw.replace(/<!--[\s\S]*?-->/g, s=>s.replace(/[^\n]/g,' '))
+      .replace(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi, (full,tag,body,offset)=>
+        tag + inspect('\n'.repeat(raw.slice(0,offset).split('\n').length-1)+body,file+'.js')
+          .slice(raw.slice(0,offset).split('\n').length-1) + '</script>')
+    : inspect(raw,file);
   allCode += '\n' + code;
   const lines = code.split(/\r?\n/);
   for (const rule of RULES) {
@@ -112,7 +158,7 @@ for (const file of files) {
 }
 
 // 项目级完整性检查
-if (/requestAnimationFrame/.test(allCode) && !/Math\.min\s*\(\s*0\.1/.test(allCode) && !/Math\.max\s*\(\s*0/.test(allCode)) {
+if (/requestAnimationFrame/.test(allCode) && !/Math\.min\s*\(\s*0\.1\b[^;\n]{0,120}(?:dt|delta)/i.test(allCode)) {
   findings.push({
     level: 'ERROR',
     id: 'MISSING_DT_CLAMP',

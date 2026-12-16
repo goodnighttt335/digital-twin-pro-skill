@@ -2,7 +2,7 @@
 
 # 🏭 Digital Twin Pro Skill
 
-**Turn any coding agent (even lightweight or domestic LLMs) into a photorealistic 3D industrial digital twin studio.**
+**Build interactive industrial 3D prototypes with coding agents. Includes a runnable conveyor example. Showcase projects illustrate the workflow. Cross-model results have not been benchmarked.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f4c524.svg)](./LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md_Standard-1f9d55.svg)](#quick-start)
@@ -132,7 +132,7 @@ Then prompt your agent:
   - `singlefile-starter.html` — Zero-build single-file industrial starter template.
 - **`scripts/` (deterministic tooling)**:
   - `audit_twin.mjs` — Static red-line linter catching anti-plastic violations, R3F mixing, fake `Math.random()` KPIs, missing `dt` clamping, and shader `pow()` NaNs.
-  - `verify_sim_template.mjs` — Headless Node 1,200-step collision, continuity, monotonicity & conservation verifier with mutation testing (`VERIFY_MUTATE=1`).
+  - `verify_sim_template.mjs` — discrete flow checks against the supplied entry.
   - `record_virtual_clock.mjs` — Deterministic 60fps virtual-clock Playwright + FFmpeg video recorder.
 
 ---
@@ -140,12 +140,15 @@ Then prompt your agent:
 ## Automated Quality Gate
 
 ```bash
-# 1. Run static red-line audit
-node skills/industrial-digital-twin/scripts/audit_twin.mjs ./src
-
-# 2. Run pure-logic simulation verification & mutation test
-node skills/industrial-digital-twin/scripts/verify_sim_template.mjs
-VERIFY_MUTATE=1 node skills/industrial-digital-twin/scripts/verify_sim_template.mjs
+# Node 22.18+, four-station example. Source uses CDN, dist/twin.html is offline.
+cd skills/industrial-digital-twin
+npm ci
+npm test
+npx playwright install chromium
+npm run browser
+# Replace paths with the actual trusted project. Tests alone do not certify it.
+node scripts/audit_twin.mjs /path/to/project/src
+node scripts/verify_sim_template.mjs --entry /path/to/project/src/sim.mjs
 ```
 
 ---

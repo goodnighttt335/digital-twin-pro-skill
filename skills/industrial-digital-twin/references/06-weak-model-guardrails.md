@@ -39,11 +39,11 @@
 在向用户宣布“已完成”之前，Agent **必须亲自执行**以下检查（能跑 Shell 时）：
 
 ```bash
-# 1. 运行内置红线静态巡检器（抓出 12 类弱模型常见病）
+npm ci  # 在 Skill 目录安装依赖，详见 08-validation.md
 node scripts/audit_twin.mjs <项目源码目录>
 
 # 2. 运行纯逻辑仿真防穿模验证（如为工程化项目）
-node scripts/verify_sim.mjs
+node scripts/verify_sim_template.mjs --entry <实际仿真模块路径>
 
 # 3. 确认构建零报错（Vite 项目）
 npm run build

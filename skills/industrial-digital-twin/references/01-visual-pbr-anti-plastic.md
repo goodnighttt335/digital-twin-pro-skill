@@ -26,12 +26,12 @@
 经过实机反复排查，Three.js 画面像廉价塑料玩具的元凶永远只有三个：
 
 1. **铁律 1：材质严格二分（消灭“半金属”）**
-   - **涂装漆面（`paint`）**：强制 `metalness: 0.0`、**严禁设置 `clearcoat`**（涂装件加清漆是塑料感头号元凶！），`roughness: 0.42 ~ 0.62`，叠加程序化低频光泽起伏 `roughnessMap` 与极微弱橘皮 `normalMap`（`normalScale: 0.05`）。
+   - **涂装漆面（`paint`）**：强制 `metalness: 0.0`、默认关闭清漆，真实透明涂层按参考材质设置（涂装件加清漆是塑料感头号元凶！），`roughness: 0.42 ~ 0.62`，叠加程序化低频光泽起伏 `roughnessMap` 与极微弱橘皮 `normalMap`（`normalScale: 0.05`）。
    - **真实金属（`metal`）**：强制 `metalness: 0.92 ~ 1.0`，`roughness: 0.25 ~ 0.45`，叠加横向拉丝 `brushedRough` 程序贴图与 `envMapIntensity: 1.15`。
    - **严禁把金属度设在 `0.2 ~ 0.5` 之间**（既不像漆也不像铁，必现塑料感）。
 
-2. **铁律 2：色调映射锁定 `NeutralToneMapping`**
-   - `THREE.ACESFilmicToneMapping` 会把工业白板压灰、把安全亮黄压脏发橘。
+2. **室内起点：色调映射优先 `NeutralToneMapping`**
+   - `THREE.ACESFilmicToneMapping` 可用于其他光照方案，检查白板、高光和安全黄是否符合参考。
    - **标准配置**：
      ```ts
      renderer.toneMapping = THREE.NeutralToneMapping;

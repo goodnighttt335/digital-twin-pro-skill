@@ -5,3 +5,4 @@ Thumbs.db
 .twin_frames_tmp/
 promo/
 *.log
+.twin_frames_tmp-*/

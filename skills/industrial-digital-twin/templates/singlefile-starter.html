@@ -60,8 +60,8 @@
 
   <div class="hud dash-col dash-left">
     <div class="panel kpi-card"><div class="kpi-title">累计产出（仿真确定性计数）</div><div class="kpi-val mono" id="kpi-good">0</div></div>
-    <div class="panel kpi-card"><div class="kpi-title">综合设备效率 OEE</div><div class="kpi-val mono" id="kpi-oee">96.4%</div></div>
-    <div class="panel kpi-card"><div class="kpi-title">额定节拍 / 实时倍率</div><div class="kpi-val mono" id="kpi-rate">1.00x</div></div>
+    <div class="panel kpi-card"><div class="kpi-title">在制工件</div><div class="kpi-val mono" id="kpi-wip">0</div></div>
+    <div class="panel kpi-card"><div class="kpi-title">播放倍率 × 运行系数</div><div class="kpi-val mono" id="kpi-rate">1.00x</div></div>
   </div>
   <div class="hud dash-col dash-right">
     <div class="panel kpi-card"><div class="kpi-title">当前运行状态机</div><div class="kpi-val mono" id="kpi-state" style="font-size:16px;">RUNNING</div></div>
@@ -90,32 +90,42 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    // === 1. 工艺规格（一切几何由此推导，严禁手调魔法数字） ===
-    const SPEC = { taktSec: 3.0, stationCount: 4, stationPitch: 5.5, conveyorY: 1.0 };
-    const LINE_LEN = (SPEC.stationCount - 1) * SPEC.stationPitch + 8;
+    // twin-sim:begin
+    const SPEC = {
+      taktSec: 3, stationCount: 4, stationPitch: 5.5, conveyorY: 1,
+      dwell: 0.3, minClearance: 0.55,
+      get maxSpeed() { return 1.5 * this.stationPitch / ((1 - this.dwell) * this.taktSec); },
+    };
+    const slots = SPEC.stationCount + 1; // entry, stations, then exit
+    const LINE_LEN = slots * SPEC.stationPitch;
+    const stationX = i => (i + 1) * SPEC.stationPitch - LINE_LEN / 2;
 
-    // === 2. 纯函数仿真（零 Three.js 依赖，pose = f(time)） ===
-    function evaluateSim(t, lineState, effectiveRate) {
+    function evaluateSim(t) {
       const cycle = t / SPEC.taktSec;
-      const u = cycle - Math.floor(cycle);
-      const count = 8;
-      const items = [];
-      for (let i = 0; i < count; i++) {
-        const idx = Math.floor(cycle) - i;
-        if (idx < 0) continue;
-        const age = t - idx * SPEC.taktSec;
-        const x = -LINE_LEN / 2 + (age / (SPEC.taktSec * 5)) * LINE_LEN;
-        if (x > LINE_LEN / 2) continue;
-        items.push({ id: `WP-${String(idx + 1).padStart(5, '0')}`, x, y: SPEC.conveyorY + 0.16, z: 0 });
+      const step = Math.floor(cycle);
+      const u = cycle - step;
+      const r = Math.max(0, (u - SPEC.dwell) / (1 - SPEC.dwell));
+      const transfer = r * r * (3 - 2 * r);
+      const workpieces = [];
+      const strokes = Array(SPEC.stationCount).fill(0);
+      for (let slot = 0; slot < slots && slot <= step; slot++) {
+        const progress = (slot + transfer) / slots;
+        workpieces.push({
+          id: 'WP-' + (step - slot + 1), progress,
+          x: (progress - 0.5) * LINE_LEN, y: SPEC.conveyorY + 0.16, z: 0,
+        });
+        // Ram underside at full stroke meets the 0.32 m workpiece top.
+        if (slot && u < SPEC.dwell) {
+          strokes[slot - 1] = 0.505 * Math.sin(Math.PI * u / SPEC.dwell) ** 2;
+        }
       }
-      const pressStroke = u < 0.3 ? Math.sin((u / 0.3) * Math.PI) * 0.55 : 0;
-      const goodCount = Math.max(0, Math.floor(cycle) - 3);
-      const oee = lineState === 'ESTOP' ? 0 : +(96.4 * effectiveRate).toFixed(1);
-      return { items, pressStroke, goodCount, oee };
+      const totalSpawned = step + 1;
+      return { totalSpawned, finished: Math.max(0, totalSpawned - slots), workpieces, strokes };
     }
+    // twin-sim:end
 
     // === 3. 确定性双时钟与工业 4 态机 ===
-    const clockState = { simTime: 0, wallTime: 0, playing: true, speedMult: 1, lineState: 'RUNNING', effectiveRate: 1, rampElapsed: 0 };
+    const clockState = { simTime: 0, wallTime: 0, playing: true, speedMult: 1, lineState: 'RUNNING', effectiveRate: 1, rampStart: 0, rampElapsed: 0 };
     function stepClock(rawDt) {
       const dt = Math.max(0, Math.min(0.1, Number.isFinite(rawDt) ? rawDt : 0));
       clockState.wallTime += dt;
@@ -125,7 +135,7 @@
       else if (clockState.lineState === 'RAMP_UP') {
         clockState.rampElapsed += dt;
         const r = Math.min(1, clockState.rampElapsed / 2.5);
-        clockState.effectiveRate = r * r * (3 - 2 * r);
+        clockState.effectiveRate = clockState.rampStart + (1 - clockState.rampStart) * r * r * (3 - 2 * r);
         if (r >= 1) { clockState.lineState = 'RUNNING'; clockState.effectiveRate = 1; }
       }
       if (clockState.playing) clockState.simTime += dt * clockState.speedMult * clockState.effectiveRate;
@@ -190,7 +200,7 @@
     const rams = [];
     const andons = [];
     for (let i = 0; i < SPEC.stationCount; i++) {
-      const sx = -((SPEC.stationCount - 1) * SPEC.stationPitch) / 2 + i * SPEC.stationPitch;
+      const sx = stationX(i);
       const frame = new THREE.Group();
       frame.position.set(sx, 0, 0);
 
@@ -228,7 +238,7 @@
     }
 
     // 实例化流转工件池
-    const MAX_WP = 16;
+    const MAX_WP = slots;
     const wpMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.55, 0.32, 0.55), metal(0xc8d0d8, 0.32), MAX_WP);
     wpMesh.castShadow = true;
     scene.add(wpMesh);
@@ -240,9 +250,17 @@
     $('btn-play').onclick = () => { clockState.playing = !clockState.playing; $('btn-play').textContent = clockState.playing ? '暂停' : '播放'; };
     $('btn-xray').onclick = () => { xrayOn = !xrayOn; $('btn-xray').classList.toggle('active', xrayOn); };
     $('btn-explode').onclick = () => { explodeTarget = explodeTarget > 0.5 ? 0 : 1; $('btn-explode').classList.toggle('active', explodeTarget > 0.5); };
-    $('btn-alarm').onclick = () => { clockState.lineState = 'ALARM_SLOW'; };
+    $('btn-alarm').onclick = () => { if (clockState.lineState === 'RUNNING') clockState.lineState = 'ALARM_SLOW'; };
     $('btn-estop').onclick = () => { clockState.lineState = 'ESTOP'; };
-    $('btn-reset').onclick = () => { clockState.lineState = 'RAMP_UP'; clockState.rampElapsed = 0; clockState.playing = true; };
+    $('btn-reset').onclick = () => {
+      if (!['ESTOP', 'ALARM_SLOW'].includes(clockState.lineState)) return;
+      if (clockState.lineState === 'ESTOP' && clockState.effectiveRate > 1e-9) return;
+      clockState.rampStart = clockState.effectiveRate;
+      clockState.lineState = 'RAMP_UP';
+      clockState.rampElapsed = 0;
+      clockState.playing = true;
+      $('btn-play').textContent = '暂停';
+    };
     $('btn-dash').onclick = () => { document.body.classList.toggle('dashboard-mode'); $('btn-dash').classList.toggle('active'); };
     document.querySelectorAll('[data-speed]').forEach((btn) => {
       btn.onclick = () => {
@@ -262,7 +280,7 @@
       xray: (on) => { xrayOn = Boolean(on); },
       dashboard: (on) => { document.body.classList.toggle('dashboard-mode', Boolean(on)); },
       camera: (pos, tgt) => { camera.position.set(...pos); controls.target.set(...tgt); controls.update(); },
-      debug: () => ({ simTime: clockState.simTime, lineState: clockState.lineState, drawCalls: renderer.info.render.calls }),
+      debug: () => ({ ...evaluateSim(clockState.simTime), playing: clockState.playing, rate: clockState.effectiveRate, xrayOn, explodeTarget, simTime: clockState.simTime, lineState: clockState.lineState, drawCalls: renderer.info.render.calls }),
     };
 
     // === 7. 唯一主循环 ===
@@ -273,11 +291,11 @@
       lastNow = now;
       stepClock(rawDt);
 
-      const sim = evaluateSim(clockState.simTime, clockState.lineState, clockState.effectiveRate);
+      const sim = evaluateSim(clockState.simTime);
 
       // 更新工件实例
       for (let i = 0; i < MAX_WP; i++) {
-        const it = sim.items[i];
+        const it = sim.workpieces[i];
         if (it) { dummy.position.set(it.x, it.y, it.z); dummy.scale.setScalar(1); }
         else { dummy.position.set(0, -100, 0); dummy.scale.setScalar(0.001); }
         dummy.updateMatrix();
@@ -288,7 +306,7 @@
       // 更新滑块、透视与爆炸缓动
       explodeCur += (explodeTarget - explodeCur) * 0.12;
       const blinkOn = Math.floor(clockState.wallTime * 4) % 2 === 0;
-      rams.forEach((ram) => { ram.position.y = 2.1 - sim.pressStroke; });
+      rams.forEach((ram, i) => { ram.position.y = SPEC.conveyorY + 1.1 - sim.strokes[i]; });
       shells.forEach((sh) => {
         sh.position.y = sh.userData.baseY + explodeCur * 2.1;
         sh.material.transparent = xrayOn;
@@ -308,8 +326,8 @@
         uiTimer = 0;
         $('state-badge').textContent = clockState.lineState;
         $('kpi-state').textContent = clockState.lineState;
-        $('kpi-good').textContent = String(sim.goodCount);
-        $('kpi-oee').textContent = `${sim.oee}%`;
+        $('kpi-good').textContent = String(sim.finished);
+        $('kpi-wip').textContent = String(sim.workpieces.length);
         $('kpi-rate').textContent = `${(clockState.speedMult * clockState.effectiveRate).toFixed(2)}x`;
         $('kpi-clock').textContent = `${clockState.simTime.toFixed(1)}s`;
         $('clock-readout').textContent = `t = ${clockState.simTime.toFixed(1)}s`;
