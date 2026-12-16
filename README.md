@@ -46,7 +46,7 @@ npm test
 npm run build
 ```
 
-打开 dist/farm.html。选择 B 区，将需求调到零，观察总量从 72 变为 48 L/min。切换流程图，点击混配站追踪两路输入。首次运行浏览器测试前执行 npx playwright install chromium，再运行 npm run browser。输送线项目将 farm 改为 line，输出为 dist/twin.html。
+打开 dist/farm.html。选择 B 区，将需求调到零，观察总量从 72 变为 48 L/min。切换流程图，点击混配站追踪两路输入。输送线项目将 farm 改为 line，输出为 dist/twin.html。仅产线示例提供 npm run browser。
 
 七类任务路由帮助选择设计和验收要点，附两套可运行示例。八个可执行视觉预设调节灯光、材质与界面颜色。下方历史作品和概念图用于说明创作方向，不包含对应私有工程。参见 [拓扑契约](skills/industrial-digital-twin/references/09-domains.md) 和 [界面指南](skills/industrial-digital-twin/references/10-workbench.md)。
 

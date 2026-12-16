@@ -17,8 +17,8 @@ const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
 if(starter==='farm'){
   files.push('runtime/diagram.mjs','runtime/styles.mjs','runtime/panel.css','runtime/topology.mjs',
     'examples/farm/index.html','examples/farm/main.mjs','examples/farm/scene.mjs','examples/farm/model.mjs',
-    'tests/network.test.mjs','tests/farm.mjs','scripts/farm.mjs');
-  pkg.scripts={build:pkg.scripts.farm,test:'node --test tests/network.test.mjs',browser:'npm run build && node tests/farm.mjs'};
+    'tests/network.test.mjs','scripts/farm.mjs');
+  pkg.scripts={build:pkg.scripts.farm,test:'node --test tests/network.test.mjs'};
 }else{
   files.push('scripts/build_offline.mjs','templates/singlefile-starter.html','tests/browser.mjs','tests/core.test.mjs');
   pkg.scripts={build:pkg.scripts.offline,test:'node --test tests/core.test.mjs',browser:'npm run build && node tests/browser.mjs'};

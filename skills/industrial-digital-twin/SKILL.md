@@ -48,5 +48,5 @@ license: MIT
 ## 6 · 交付证据
 
 - [验收契约](references/08-validation.md) 说明检查范围。运行实际项目构建、模型测试、静态检查和浏览器操作。按修改后的业务更新断言，记录入口、参数、正常结果与至少一个失败反例。未覆盖的项目明确说明。
-- 新建样例工程可运行 `npm run browser`（首次 `npx playwright install chromium` 或设置 BROWSER_CHANNEL=msedge）。在项目目录运行 `node scripts/audit_twin.mjs examples/farm` 或指定实际源目录。静态提示需逐项判断。
+- 仅 line 工程内置浏览器测试，可运行 `npm run browser`（首次 `npx playwright install chromium` 或设置 BROWSER_CHANNEL=msedge）。在项目目录运行 `node scripts/audit_twin.mjs examples/farm` 或指定实际源目录。静态提示需逐项判断。
 - 检查桌面和窄屏截图，至少覆盖首帧、操作后的变化和复位。检查断网启动、浏览器错误和无效按钮。提供源码位置、启动方式、离线入口与限制，不宣称完成未测试的功能。
