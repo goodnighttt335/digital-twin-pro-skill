@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水肥一体化 · Twin Studio</title>
+<style></style>
+<body>
+<header><svg viewBox="0 0 32 32" width="33" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 10 16 3l13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+<b>Twin Studio</b><span class="crumb">农业系统　 /　 水肥一体化</span>
+<div class="spacer"></div><small>模拟数据</small><select id="style" aria-label="视觉预设"></select>
+<button id="toggle" title="切换面板" aria-label="切换面板"></button></header>
+<main>
+<section>
+<div class="heading"><small>01　/　FERTIGATION</small><h1>水肥一体化</h1><div id="status"></div></div>
+<div class="views"><button id="home" aria-pressed="true">三维视图</button><button id="top">俯视</button><button id="map">流程图</button></div>
+<div id="workspace"><canvas></canvas><div id="tags"></div></div>
+<div id="diagram" hidden></div><div class="tools"><button id="labels" title="设备标签" aria-label="设备标签" aria-pressed="true"></button><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="resetView" aria-label="复位视角" title="复位视角"></button></div>
+<div class="playback"><button id="play" aria-label="暂停"></button><time>00:00</time><button id="rate">1×</button><button id="reset" aria-label="重置模拟" title="重置模拟"></button></div>
+<span class="hint">拖动旋转　·　滚轮缩放　·　点击设备</span>
+</section>
+<aside>
+<small>供给总览</small>
+<div class="metric"><strong id="flow"></strong> L/min <span>总供液量</span></div>
+<div id="bars"></div>
+<div class="stores"><div>清水余量 <b id="water"></b></div><div>肥液余量 <b id="nutrient"></b></div></div>
+<hr><div class="row"><h2>分区需求</h2><span>L/min</span></div>
+<div id="zones"></div>
+<hr><div class="row"><small>设备追踪</small><span id="code"></span></div>
+<select id="device" aria-label="选择设备"></select>
+<p id="info"></p><div id="paths"></div>
+</aside>
+</main><script></script></body></html>
