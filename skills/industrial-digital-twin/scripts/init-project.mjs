@@ -1,0 +1,33 @@
+import {readFileSync,mkdirSync,copyFileSync,writeFileSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const [starter,destination]=process.argv.slice(2);
+if(!['farm','line'].includes(starter)||!destination){
+  console.error('node scripts/init-project.mjs <farm|line> <new-directory>');
+  process.exit(2);
+}
+const target=resolve(destination);
+// Refuse all existing destinations. Only copy explicit files, never nearby project assets.
+mkdirSync(target);
+const files=['package-lock.json','scripts/audit_twin.mjs','scripts/route.mjs','domains/index.mjs',
+  'scripts/record_virtual_clock.mjs','scripts/verify_sim_template.mjs','templates/simClock.ts'];
+const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
+if(starter==='farm'){
+  files.push('runtime/diagram.mjs','runtime/styles.mjs','runtime/panel.css','runtime/topology.mjs',
+    'examples/farm/index.html','examples/farm/main.mjs','examples/farm/scene.mjs','examples/farm/model.mjs',
+    'tests/network.test.mjs','tests/farm.mjs','scripts/farm.mjs');
+  pkg.scripts={build:pkg.scripts.farm,test:'node --test tests/network.test.mjs',browser:'npm run build && node tests/farm.mjs'};
+}else{
+  files.push('scripts/build_offline.mjs','templates/singlefile-starter.html','tests/browser.mjs','tests/core.test.mjs');
+  pkg.scripts={build:pkg.scripts.offline,test:'node --test tests/core.test.mjs',browser:'npm run build && node tests/browser.mjs'};
+}
+for(const name of files){
+  mkdirSync(dirname(join(target,name)),{recursive:true});
+  copyFileSync(join(root,name),join(target,name));
+}
+copyFileSync(join(root,'LICENSE'),join(target,'LICENSE'));
+writeFileSync(join(target,'package.json'),JSON.stringify(pkg,null,2)+'\n');
+writeFileSync(join(target,'.gitignore'),'node_modules/\ndist/\n.twin_frames_tmp-*/\n');
+console.log('Created',target,'\nRun npm ci, npm test, npm run build. Output:',starter==='farm'?'dist/farm.html':'dist/twin.html');
