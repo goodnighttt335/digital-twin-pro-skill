@@ -1,6 +1,3 @@
-# Industrial Digital Twin Pro — Cursor Rules
-When the user asks to build, edit, or audit any 3D digital twin, factory simulation, workshop visualization, or industrial Three.js web app:
-1. Always read `skills/industrial-digital-twin/SKILL.md` first and follow its 6-phase state-locked workflow strictly.
-2. Never use ACESFilmicToneMapping, clearcoat on industrial paint, half-metallic (0.2~0.5) materials, or dark-blue neon cyberpunk defaults unless explicitly requested.
-3. Reuse `skills/industrial-digital-twin/templates/` (`surfaces.ts`, `industrialProps.ts`, `simClock.ts`, `stationTags.ts`, `singlefile-starter.html`) directly instead of improvising low-quality boilerplate.
-4. Before claiming completion, run `node skills/industrial-digital-twin/scripts/audit_twin.mjs <target>` and fix all ERRORs.
+For industrial simulation and training prototypes, follow skills/industrial-digital-twin/SKILL.md.
+Prefer the project design system. Use the farm starter for networks and the line starter for conveyors.
+Run relevant project tests and inspect the actual UI before delivery.

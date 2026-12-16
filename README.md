@@ -2,7 +2,7 @@
 
 # 🏭 Digital Twin Pro Skill
 
-**让 DeepSeek / Qwen / 豆包 / Kimi 等轻量国模，也能稳定写出电影级 PBR 高密度 3D 工业数字孪生网页**
+**面向 AI 编程助手的工业三维开发工具 · 离散产线与水肥管网两个离线起点**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f4c524.svg)](./LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md_Standard-1f9d55.svg)](#快速安装与使用)
@@ -31,6 +31,24 @@
 </div>
 
 ---
+
+## 从独立工程开始
+
+Node 22.18+。以下命令在仓库根目录运行，目标必须为新目录。已有项目可按需接入模块。
+
+```bash
+cd skills/industrial-digital-twin
+node scripts/route.mjs "水肥一体化管网"
+node scripts/init-project.mjs farm ../my-farm
+cd ../my-farm
+npm ci
+npm test
+npm run build
+```
+
+打开 dist/farm.html。选择 B 区，将需求调到零，观察总量从 72 变为 48 L/min。切换流程图，点击混配站追踪两路输入。首次运行浏览器测试前执行 npx playwright install chromium，再运行 npm run browser。输送线项目将 farm 改为 line，输出为 dist/twin.html。
+
+七类任务路由帮助选择设计和验收要点，附两套可运行示例。八个可执行视觉预设调节灯光、材质与界面颜色。下方历史作品和概念图用于说明创作方向，不包含对应私有工程。参见 [拓扑契约](skills/industrial-digital-twin/references/09-domains.md) 和 [界面指南](skills/industrial-digital-twin/references/10-workbench.md)。
 
 ## 为什么做这个开源 Skill？
 
@@ -191,8 +209,12 @@ digital-twin-pro-skill/
 ├── .cursorrules / CLAUDE.md               # Cursor & Claude Code 快捷入口
 ├── prompts/                               # 零代码网页端国模四阶段提示词 + 排障公式
 └── skills/industrial-digital-twin/        # 核心标准 Skill 包（即插即用）
-    ├── SKILL.md                           # 核心总纲（<200行，首尾强红线 + 6阶段状态锁 + DoD）
-    ├── references/                        # Tier 3 按需加载的 6 份硬核工业规范
+    ├── SKILL.md                           # 开发路线与验收入口
+    ├── domains/                           # 七类任务路由
+    ├── runtime/                           # 端口图、流程图、视觉预设和布局
+    ├── examples/farm/                     # 三区供液演示
+    ├── tests/                             # Node 与浏览器测试
+    ├── references/                        # 按需加载的 10 份专题指南
     │   ├── 01-visual-pbr-anti-plastic.md      # 70/20/10 配色 + 去塑料感三大定律 + 反闪烁9条铁律
     │   ├── 02-scene-layout-3-layers.md        # 破除白盒 + 前中后三层工业生态定量规范
     │   ├── 03-pure-sim-and-kinematics.md      # pose=f(time) 纯函数仿真 + 节拍推导几何 + 状态机

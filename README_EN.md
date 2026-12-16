@@ -137,6 +137,10 @@ Then prompt your agent:
 
 ---
 
+## Start a standalone workspace
+
+From skills/industrial-digital-twin run `node scripts/init-project.mjs farm ../my-farm` with a new destination. Inside that folder run `npm ci`, `npm test`, then `npm run build` and open dist/farm.html. Use line for the conveyor. Seven routing profiles are planning aids. The two executable examples use simulated data. Eight runtime presets change lighting, surface and UI parameters. Showcase assets are illustrative.
+
 ## Automated Quality Gate
 
 ```bash
