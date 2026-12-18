@@ -113,35 +113,17 @@ npm run build
   </tr>
 </table>
 
-### 第二层：6 大数字孪生实用扩展风格（工程蓝图 / 轻量渲染 / 现代控制台 UI）
+### 第二层：进阶原位幽灵拆解 & CAD 工程蓝图
 
 <table>
   <tr>
-    <td width="33%" align="center" valign="top">
+    <td width="50%" align="center" valign="top">
+      <img src="./assets/styles/blueprint-ghost.jpg" alt="Style F 重工 PBR 与普鲁士蓝原位幽灵" width="100%" />
+      <br/><sub><b><code>Style F</code> 重工 PBR × 普鲁士蓝原位幽灵</b><br/>512px 拉丝不锈钢护皮 · 0.42s 径向工程蓝图底板 · 原位升壳抽芯</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
       <img src="./assets/styles/blueprint.jpg" alt="工程蓝图风" width="100%" />
-      <br/><sub><b><code>blueprint</code> 工程图纸 / CAD 蓝图</b><br/>设备原理拆解 · 精准轮廓线 · 管网透视</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="./assets/styles/isometric.jpg" alt="等距微缩风" width="100%" />
-      <br/><sub><b><code>isometric</code> 等距微缩沙盘</b><br/>45° 正交无畸变 · 园区规划 · 楼宇分层</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="./assets/styles/low-poly.jpg" alt="低多边形轻量风" width="100%" />
-      <br/><sub><b><code>low-poly</code> 低多边形轻量风</b><br/>低配/移动端 60fps 极速渲染 · 明快色块</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <img src="./assets/styles/cel-shading.jpg" alt="三渲二描边风" width="100%" />
-      <br/><sub><b><code>cel-shading</code> 三渲二工业描边</b><br/>工艺科普视频 · 阶梯明暗 · 清晰结构线</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="./assets/styles/glassmorphism.jpg" alt="玻璃拟态 UI" width="100%" />
-      <br/><sub><b><code>glassmorphism</code> 玻璃拟态 UI</b><br/>高透磨砂悬浮面板 · 适配浅色洁净车间</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="./assets/styles/bento.jpg" alt="Bento 网格看板 UI" width="100%" />
-      <br/><sub><b><code>bento</code> Bento 网格看板 UI</b><br/>现代模块化 SCADA / MES 数据驾驶舱</sub>
+      <br/><sub><b><code>blueprint</code> 工程图纸 / CAD 蓝图</b><br/>设备原理拆解 · 精准轮廓线 · 系统架构与管网透视</sub>
     </td>
   </tr>
 </table>
