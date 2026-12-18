@@ -77,9 +77,9 @@ export function createBlueprintGhost(scene: T.Scene, floorSize = 1400) {
         float waveAlpha = 1.0 - smoothstep(radius - 6.0, radius + 12.0, dist);
         float ring = exp(-pow((dist - radius) * 0.25, 2.0)) * (1.0 - smoothstep(0.85, 1.0, uMix));
 
-        vec2 gMaj = abs(fract(wp.xz / 10.0 - 0.5) - 0.5) / fwidth(wp.xz / 10.0);
+        vec2 gMaj = abs(fract(wp.xz / 10.0 - 0.5) - 0.5) / max(fwidth(wp.xz / 10.0), vec2(1e-4));
         float majLine = 1.0 - min(min(gMaj.x, gMaj.y), 1.0);
-        vec2 gMin = abs(fract(wp.xz / 2.5 - 0.5) - 0.5) / fwidth(wp.xz / 2.5);
+        vec2 gMin = abs(fract(wp.xz / 2.5 - 0.5) - 0.5) / max(fwidth(wp.xz / 2.5), vec2(1e-4));
         float minLine = (1.0 - min(min(gMin.x, gMin.y), 1.0)) * (1.0 - smoothstep(28.0, 95.0, dist));
 
         float farFade = smoothstep(10.0, 220.0, dist);
