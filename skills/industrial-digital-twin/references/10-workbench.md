@@ -11,7 +11,7 @@
 ## 模块选用
 
 - runtime/panel.css 提供工作台布局与主题变量，使用全局选择器。集成已有应用时限定容器范围，再映射 --accent、--panel、--sub、--line、--fg 和 --bg。
-- runtime/styles.mjs 的 applyStyle(key,{scene,renderer,sky,sun,shell,pipe,root}) 接受 Three.js 半球光、平行光、标准材质及 UI 根元素。studio、graphite、garden、night、clay、blueprint、holo、archive 是八套光照与材质起点，非八种完整渲染器。真实夜景还需局部照明，透视拆解另建内部零件。
+- runtime/styles.mjs 的 applyUI(index,root) 只写界面变量，applyModel(key,{scene,renderer,sky,sun,shell,pipe}) 只写模型与光照。旧入口 applyStyle 兼容模型切换。见 [风格表](07-style-presets.md)。
 - runtime/diagram.mjs 的 createDiagram(root,graph,select) 返回 update(id,flows,playing)。适合小型有向图，flows 按边 ID 给出 L/min。改行业时同步修改单位、显示精度、汇总规则和密集网络布局。
 - examples/farm/main.mjs 是设备选中、分区调节、暂停、重置和共用状态的接线示例。scene.mjs 管几何、拾取、轨道相机与标签。调整源模板后用构建脚本再生成 HTML。
 - 品牌、专有模型、独家配色、镜头、案例资料和真实连接留在项目侧。可在自有项目调用 applyStyle 后覆写灯光、材质、CSS 与相机。不要让通用包依赖本机目录、外部私有文件或业务凭据。

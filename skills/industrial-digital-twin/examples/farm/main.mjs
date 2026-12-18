@@ -1,5 +1,5 @@
 import {createDiagram} from '../../runtime/diagram.mjs';
-import {styles} from '../../runtime/styles.mjs';
+import {styles,faces,applyUI} from '../../runtime/styles.mjs';
 import {graph,initial,advance} from './model.mjs';
 import {createScene} from './scene.mjs';
 const $=id=>document.getElementById(id);
@@ -14,6 +14,9 @@ const diagram=createDiagram($('diagram'),graph,select);
 for(const [key,[name]] of Object.entries(styles)) $('style').add(new Option(name,key));
 $('style').onchange=()=>view.style($('style').value);
 $('style').onchange();
+faces.forEach(([name],i)=>$('ui').add(new Option('U'+(i+1)+' '+name,i)))
+$('ui').onchange=()=>applyUI(+$('ui').value)
+$('ui').onchange()
 for(const n of graph.nodes) $('device').add(new Option(n.name,n.id));
 $('device').onchange=()=>select($('device').value);
 const zones=Object.keys(state.demand);

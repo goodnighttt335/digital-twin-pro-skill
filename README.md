@@ -64,73 +64,37 @@ npm run build
 
 ---
 
-## 🎨 数字孪生风格菜单（看图点菜 · 5+1 工业核心 + 6 实用扩展）
+## 界面与模型分开选
 
-在提示词里直接报出下方 **风格编号**，AI 会自动查表 [`references/07-style-presets.md`](./skills/industrial-digital-twin/references/07-style-presets.md) 锁定背景色、色板、材质与光照参数（**所有风格均支持一键叠加「三栏商业数据大屏模式」**）：
+在[展馆](https://goodnighttt335.github.io/digital-twin-showcase/#styles)固定机位对照 48 种组合。界面管布局和反馈，模型管造型、材质与灯光。夜视和幽灵是可临时开关的观察方式。
 
-### 第一层：工业数字孪生 5 大实测风格（全自有作品实拍）
+示例指令「用 U4 极光战术界面和 M1 拉丝不锈钢建模，拆解时才打开幽灵。再出一张只换成 U3 的同机位对照。」[参数表](skills/industrial-digital-twin/references/07-style-presets.md)
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/ev-assembly.jpg" alt="Style A 高密度写实 PBR 工业风" width="100%" />
-      <br/>
-      <b><code>Style A</code> 高密度写实 PBR（默认）</b><br/>
-      <sub>浅灰基底 + 深炭钢构 + 70/20/10 工业色 · 制造车间/甲方最买账</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/dashui-factory.jpg" alt="Style B 深石墨工业科普风" width="100%" />
-      <br/>
-      <b><code>Style B</code> 深石墨工业科普风</b><br/>
-      <sub>深石墨底 + 工业橙 + 拉丝不锈钢 · 单机拆解/产线科普/爆款短视频</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/smart-farm.jpg" alt="Style C 风格化写实微缩沙盘风" width="100%" />
-      <br/>
-      <b><code>Style C</code> 风格化微缩沙盘风</b><br/>
-      <sub>暖阳冷影 + 去炫光哑光 · 智慧农业/生态园区/规划经营沙盘</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/refinery.jpg" alt="Style D 昼夜中控原位透视风" width="100%" />
-      <br/>
-      <b><code>Style D</code> 昼夜中控 · 原位透视</b><br/>
-      <sub>昼夜切换 + 暖橙夜航 + 原位透明剖切 · 化工/炼油/能源重工</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/volt-port.jpg" alt="Style E 宏观全屏调度风" width="100%" />
-      <br/>
-      <b><code>Style E</code> 宏观全屏调度风</b><br/>
-      <sub>大尺度俯视 + 多车 A* 路网调度 · 自动化港口/物流园区</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/biw-stamping-welding.jpg" alt="Style A+ 冲压焊装与三档LOD" width="100%" />
-      <br/>
-      <b><code>+ Dashboard</code> 一键商业大屏</b><br/>
-      <sub>任意风格一键叠加三栏驾驶舱（科技蓝 / 生态墨绿）· 政企汇报神器</sub>
-    </td>
-  </tr>
-</table>
+<img alt="U1 × M2" width="48%" src="./assets/styles/UI1.jpg"/> <img alt="U2 × M4" width="48%" src="./assets/styles/UI2.jpg"/>
 
-### 第二层：进阶原位幽灵拆解 & CAD 工程蓝图
+<img alt="U3 × M1" width="48%" src="./assets/styles/UI3.jpg"/> <img alt="U4 × M7" width="48%" src="./assets/styles/UI4.jpg"/>
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="./assets/styles/blueprint-ghost.jpg" alt="Style F 重工 PBR 与普鲁士蓝原位幽灵" width="100%" />
-      <br/><sub><b><code>Style F</code> 重工 PBR × 普鲁士蓝原位幽灵</b><br/>512px 拉丝不锈钢护皮 · 0.42s 径向工程蓝图底板 · 原位升壳抽芯</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="./assets/styles/blueprint.jpg" alt="工程蓝图风" width="100%" />
-      <br/><sub><b><code>blueprint</code> 工程图纸 / CAD 蓝图</b><br/>设备原理拆解 · 精准轮廓线 · 系统架构与管网透视</sub>
-    </td>
-  </tr>
-</table>
+<img alt="U5 × M3" width="48%" src="./assets/styles/UI5.jpg"/> <img alt="U6 × M8" width="48%" src="./assets/styles/UI6.jpg"/>
 
-<sub>* 全部风格均精确映射为 Three.js 材质/光照/相机与 CSS 参数，详见 `references/07-style-presets.md`。</sub>
+| 界面 | 布局、图表与反馈 | 面板 / 强调 |
+|---|---|---|
+| U1 深海双翼 | 冷白字、两翼透明卡、细折线 | #081e31 / #61f1de |
+| U2 曜石仪表 | 圆角仪表、弧形刻度、琥珀光标 | #17191e / #ffbd63 |
+| U3 白瓷精控 | 白底窄栏、蓝色游标、细边线 | #f7fafc / #0064ae |
+| U4 极光战术 | 切角浮窗、冰蓝瞄框、扫描标记 | #0b1235 / #8adaff |
+| U5 松墨调度 | 紧凑行、分段条、荧绿色阶 | #092924 / #9deb92 |
+| U6 钛银图纸 | 直角分格、工程编号、赤铜索引 | #eeeae1 / #903915 |
 
----
+| 模型 | 参数键 | 金属度 / 粗糙度 | 造型和照明 |
+|---|---|---|---|
+| M1 拉丝不锈钢 | studio | .82 / .32 | 暖白天光、银灰分片护皮、焊道和法兰 |
+| M2 枪灰机加工 | graphite | .77 / .43 | 暖轮廓光、喷砂铝、橙漆管和紧固件 |
+| M3 象牙微缩 | garden | .12 / .49 | 日光、圆角烤漆模块、草绿管 |
+| M4 夜航锌钢 | night | .70 / .29 | 冷填充、局部暖灯、发光导向 |
+| M5 砂岩素模 | clay | .02 / .88 | 漫反射体块、陶土流线和柔光 |
+| M6 工程线框 | blueprint | .15 / .55 | 蓝底壳体线框、实体管 |
+| M7 翡翠透视 | holo | .25 / .17 | 青玻璃壳、实体内构、关闭外壳深度写入 |
+| M8 铜褐纪实 | archive | .73 / .46 | 暖灰侧光、氧化铜、低饱和细节 |
 
 ## ⚡ 普通 AI 直出 vs 加载 Digital Twin Pro Skill
 

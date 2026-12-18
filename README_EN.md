@@ -43,61 +43,21 @@ Out of the box, most LLMs generate 3D industrial web apps that suffer from the e
 
 ---
 
-## 🎨 Digital Twin Visual Style Presets (5+1 Core Industrial + 6 Practical Extensions)
+## Independent UI and model presets
 
-Pick any style ID in your prompt—the agent reads [`references/07-style-presets.md`](./skills/industrial-digital-twin/references/07-style-presets.md) to lock background, palette, lighting, and tone mapping automatically (every style supports the one-click **3-Column Executive Dashboard** overlay):
+Choose U for presentation and M for geometry, materials and lighting. Compare 48 pairs in the [gallery](https://goodnighttt335.github.io/digital-twin-showcase/#styles). Keep ghost view and night vision independent.
 
-### Tier 1: Production Industrial Styles (Real Showcase)
+Use U4 Aurora HUD with M1 brushed steel. Keep materials when changing the UI. [Preset table](skills/industrial-digital-twin/references/07-style-presets.md)
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/ev-assembly.jpg" alt="Style A Photorealistic PBR Industrial" width="100%" />
-      <br/><sub><b><code>Style A</code> PBR Industrial (Default)</b><br/>70/20/10 palette · charcoal steel · NeutralToneMapping</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/dashui-factory.jpg" alt="Style B Dark Graphite Tech" width="100%" />
-      <br/><sub><b><code>Style B</code> Dark Graphite Tech</b><br/>Graphite canvas · industrial orange · brushed steel</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/smart-farm.jpg" alt="Style C Stylized Diorama Sandbox" width="100%" />
-      <br/><sub><b><code>Style C</code> Miniature Sandbox</b><br/>Warm sun / cool shadow · matte non-glare diorama</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/refinery.jpg" alt="Style D Day/Night X-Ray Control" width="100%" />
-      <br/><sub><b><code>Style D</code> Day/Night X-Ray</b><br/>In-place shell cutaway · warm night lighting</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/volt-port.jpg" alt="Style E Macro Fleet Dispatch" width="100%" />
-      <br/><sub><b><code>Style E</code> Macro Dispatch</b><br/>Top-down logistics · 36+ A* fleet routing</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./assets/showcase/biw-stamping-welding.jpg" alt="Dashboard Mode Overlay" width="100%" />
-      <br/><sub><b><code>+ Dashboard</code> Executive Overlay</b><br/>One-click 3-column SCADA cockpit (Blue / Emerald)</sub>
-    </td>
-  </tr>
-</table>
+<img alt="U1 × M2" width="48%" src="./assets/styles/UI1.jpg"/> <img alt="U2 × M4" width="48%" src="./assets/styles/UI2.jpg"/>
 
-### Tier 2: 6 Practical Digital Twin Extensions (Blueprint / Lightweight 3D / Console UI)
+<img alt="U3 × M1" width="48%" src="./assets/styles/UI3.jpg"/> <img alt="U4 × M7" width="48%" src="./assets/styles/UI4.jpg"/>
 
-<table>
-  <tr>
-    <td width="33%" align="center"><img src="./assets/styles/blueprint.jpg" width="100%" /><br/><sub><b><code>blueprint</code></b> · CAD Blueprint</sub></td>
-    <td width="33%" align="center"><img src="./assets/styles/isometric.jpg" width="100%" /><br/><sub><b><code>isometric</code></b> · Isometric Diorama</sub></td>
-    <td width="33%" align="center"><img src="./assets/styles/low-poly.jpg" width="100%" /><br/><sub><b><code>low-poly</code></b> · Lightweight Low Poly</sub></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><img src="./assets/styles/cel-shading.jpg" width="100%" /><br/><sub><b><code>cel-shading</code></b> · Toon Technical Outline</sub></td>
-    <td width="33%" align="center"><img src="./assets/styles/glassmorphism.jpg" width="100%" /><br/><sub><b><code>glassmorphism</code></b> · Frosted Glass HUD</sub></td>
-    <td width="33%" align="center"><img src="./assets/styles/bento.jpg" width="100%" /><br/><sub><b><code>bento</code></b> · Bento SCADA Grid</sub></td>
-  </tr>
-</table>
+<img alt="U5 × M3" width="48%" src="./assets/styles/UI5.jpg"/> <img alt="U6 × M8" width="48%" src="./assets/styles/UI6.jpg"/>
 
-<sub>* Full Three.js rendering, lighting, and CSS token mappings live in `references/07-style-presets.md`.</sub>
+UI · Ocean / Obsidian / Porcelain / Aurora / Jade / Titanium
 
----
+3D · Steel / Gunmetal / Ivory / Night / Clay / Wire / Transparent / Copper
 
 ## Quick Start
 
