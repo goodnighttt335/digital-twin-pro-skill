@@ -37,7 +37,7 @@ license: MIT
 ## 4 · 空间表现与交互
 
 - 首选一个可操作主场景、一个可收起的详情区和少量常驻控制。先阅读 [交互工作台](references/10-workbench.md)。默认以 examples/farm 为界面参考，勿沿用简单示例的全部布局。明确要求大屏或专用 HUD 时再选用 [旧版专项模式](references/04-ui-hud-and-interactions.md)。
-- 需要高质量资产时按需读取 [材质建议](references/01-visual-pbr-anti-plastic.md)、[空间层次](references/02-scene-layout-3-layers.md)、templates/surfaces.ts、industrialProps.ts、stationTags.ts。保持尺度、支撑、间距和用途可信。颜色、曝光和后处理按真实材质与参考画面调整。
+- 需要高质量资产时按需读取 [材质建议](references/01-visual-pbr-anti-plastic.md)、[空间层次](references/02-scene-layout-3-layers.md)、templates/surfaces.ts、industrialProps.ts、stationTags.ts、brushedCladding.ts（拉丝不锈钢/紫铜程序化贴图）、blueprintGhost.ts（普鲁士蓝原位幽灵拆解与径向波纹）、nvgLocator.ts（战术夜视居中锁定）。保持尺度、支撑、间距和用途可信。颜色、曝光和后处理按真实材质与参考画面调整。
 - [视觉参考](references/07-style-presets.md) 的字母编号属于设计方向。可执行参数见 runtime/styles.mjs。保留用户指定的风格，支持项目本地覆盖。再利用独家资产前单独核查权限。
 - 原位透视保留上下游。拖动不得误选，选择、复位、镜头回退、隐藏面板都需实际可用。强制检查小屏和深浅色对比。
 
