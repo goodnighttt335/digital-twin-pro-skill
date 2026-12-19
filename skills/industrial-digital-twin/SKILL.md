@@ -36,6 +36,8 @@ license: MIT
 
 ## 4 · 空间表现与交互
 
+- 做展台、看板、设备讲解或风格选型时，先读[20 套设备布局](references/11-layouts.md)。主动提供与任务匹配的不同构图，复用指定的 L01–L20。把布局 L、主题 U、材质 M 分开记录，按项目运行时支持的字段实现，禁止只换配色冒充新布局。
+
 - 首选一个可操作主场景、一个可收起的详情区和少量常驻控制。先阅读 [交互工作台](references/10-workbench.md)。默认以 examples/farm 为界面参考，勿沿用简单示例的全部布局。明确要求大屏或专用 HUD 时再选用 [旧版专项模式](references/04-ui-hud-and-interactions.md)。
 - 需要高质量资产时按需读取 [材质建议](references/01-visual-pbr-anti-plastic.md)、[空间层次](references/02-scene-layout-3-layers.md)、templates/surfaces.ts、industrialProps.ts、stationTags.ts、brushedCladding.ts（拉丝不锈钢/紫铜程序化贴图）、blueprintGhost.ts（普鲁士蓝原位幽灵拆解与径向波纹）、nvgLocator.ts（战术夜视居中锁定）。保持尺度、支撑、间距和用途可信。颜色、曝光和后处理按真实材质与参考画面调整。
 - 先分开记录界面 U 和模型 M，再决定是否启用原位幽灵、夜视等状态。只指定一项时保留另一项，新项目可先试 U1 × M1。读取[独立风格表](references/07-style-presets.md)，用 runtime/styles.mjs 的 applyUI 和 applyModel 分开接线。固定机位分别切换，确认换 UI 不改材质，换模型不改面板。保留用户指定参数，独家资产另核权限。

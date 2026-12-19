@@ -1,5 +1,8 @@
 <div align="center">
 
+[20 套设备界面选样](https://goodnighttt335.github.io/digital-twin-showcase/styles/) · 按 L01–L20 浏览布局，独立切换 8 种材质，支持部件讲解、收藏和并排比较。示例使用预渲染设备与教学数据。
+
+
 # 🏭 Digital Twin Pro Skill
 
 **面向 AI 编程助手的工业三维开发工具 · 离散产线与水肥管网两个离线起点**
