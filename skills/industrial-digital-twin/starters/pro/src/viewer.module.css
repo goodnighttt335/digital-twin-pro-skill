@@ -1,0 +1,13 @@
+.stage { position:fixed; inset:0; color:#ebf5fa; background:#101922; font:15px/1.6 system-ui; }
+.stage output { position:absolute; pointer-events:none; transform:translate(-50%,-150%); background:#ffc350; color:#142131; font-weight:600; padding:3px 10px; border-radius:8px; }
+.stage canvas { width:100%; height:100%; display:block; }
+.stage :is(header,aside,nav,section) { position:absolute; background:#192936eb; border:1px solid #ffffff21; border-radius:16px; padding:12px; box-shadow:0 12px 40px #0003; }
+.stage header { left:16px; top:16px; font-weight:600; max-width:calc(100% - 60px); }
+.stage aside { right:16px; top:100px; max-height:48%; max-width:min(260px,65%); overflow:auto; }
+.stage article { padding:12px; }
+.stage small { display:block; color:#a6c4d6; margin-top:6px; }
+.stage section { top:45%; left:50%; transform:translate(-50%,-50%); text-align:center; overflow-wrap:anywhere; }
+.stage nav { bottom:20px; left:50%; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; flex-wrap:wrap; width:max-content; max-width:85%; }
+.stage :is(button,select) { font:inherit; color:inherit; border:0; padding:7px 11px; border-radius:9px; background:#273e50; margin:3px; cursor:pointer; max-width:100%; }
+.stage :is(button:hover,button[aria-pressed=true]) { background:#75e4cf; color:#102329; }
+.stage input { accent-color:#75e4cf; }
