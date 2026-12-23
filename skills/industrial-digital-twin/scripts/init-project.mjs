@@ -15,12 +15,17 @@ if (starter === 'pro') {
   const manifest = [
     'index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts',
     'src/main.tsx','src/store.ts','src/viewer.module.css','src/devices/index.ts',
-    'src/engine/device.ts','src/engine/viewer.ts','tests/core.test.ts','tests/browser.mjs'
+    'src/layouts.ts','src/layouts.css','tests/assets.mjs','src/presets.d.mts','src/engine/finish.ts','src/engine/scale.ts','src/engine/motion.ts','src/engine/device.ts','src/engine/viewer.ts','tests/core.test.ts','tests/browser.mjs'
   ];
   for (const file of manifest) {
     mkdirSync(dirname(join(target,file)),{recursive:true});
     copyFileSync(join(root,'starters/pro',file),join(target,file));
   }
+  for (const name of ['surfaces','brushedCladding']) {
+    copyFileSync(join(root,'templates',name+'.ts'),join(target,'src/engine',name+'.ts'));
+  }
+  copyFileSync(join(root,'runtime/presets.mjs'),join(target,'src/presets.mjs'));
+  copyFileSync(join(root,'references/13-quality.md'),join(target,'QUALITY.md'));
   copyFileSync(join(root,'templates/simClock.ts'),join(target,'src/clock.ts'));
   copyFileSync(join(root,'references/12-pro.md'),join(target,'README.md'));
   copyFileSync(join(root,'LICENSE'),join(target,'LICENSE'));
@@ -32,7 +37,7 @@ const files=['package-lock.json','scripts/audit_twin.mjs','scripts/route.mjs','d
   'scripts/record_virtual_clock.mjs','scripts/verify_sim_template.mjs','templates/simClock.ts'];
 const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
 if(starter==='farm'){
-  files.push('runtime/diagram.mjs','runtime/styles.mjs','runtime/panel.css','runtime/topology.mjs',
+  files.push('runtime/diagram.mjs','runtime/styles.mjs','runtime/presets.mjs','runtime/panel.css','runtime/topology.mjs',
     'examples/farm/index.html','examples/farm/main.mjs','examples/farm/scene.mjs','examples/farm/model.mjs',
     'tests/network.test.mjs','scripts/farm.mjs');
   pkg.scripts={build:pkg.scripts.farm,test:'node --test tests/network.test.mjs'};

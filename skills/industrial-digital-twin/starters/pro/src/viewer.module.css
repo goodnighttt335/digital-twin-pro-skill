@@ -11,3 +11,32 @@
 .stage :is(button,select) { font:inherit; color:inherit; border:0; padding:7px 11px; border-radius:9px; background:#273e50; margin:3px; cursor:pointer; max-width:100%; }
 .stage :is(button:hover,button[aria-pressed=true]) { background:#75e4cf; color:#102329; }
 .stage input { accent-color:#75e4cf; }
+.stage {color:var(--fg); --surface:color-mix(in srgb,var(--panel) 94%,transparent)}
+.stage :is(header,nav,article,aside,section,details,footer) {position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 24px #07172518;padding:10px 14px;backdrop-filter:blur(14px)}
+.stage :is(button,select){background:var(--wash);color:var(--fg);border-radius:min(10px,var(--radius))}
+.stage select option{background:var(--panel)}
+.stage :is(button:hover,button[aria-pressed=true]){background:var(--accent);color:var(--panel)}
+.stage input {accent-color:var(--accent)}
+.stage small{color:var(--sub)}
+.stage button:disabled {opacity:.45;cursor:default}
+.stage details{right:16px;top:16px;z-index:3;max-height:70%;overflow:auto}
+.stage summary{cursor:pointer}
+.stage details div{display:grid;gap:8px;margin-top:12px}
+.stage label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stage footer{bottom:102px;left:16px;font:12px/1.6 monospace;pointer-events:none}
+.stage article{top:100px;right:16px;width:min(240px,34%);max-height:45%;overflow:auto}
+.stage aside{left:16px;right:auto;display:grid;max-width:24%}
+.stage[data-layout=L02] aside{top:auto;bottom:106px;display:flex;left:50%;transform:translateX(-50%);max-width:80%;white-space:nowrap}
+.stage[data-layout=L02] article,.stage[data-layout=L05] article{left:16px;right:auto}
+.stage[data-layout=L05] aside{right:16px;left:auto}
+.stage[data-layout=L02] footer{left:auto;right:16px;top:90px;bottom:auto}
+@media(max-width:720px){
+ .stage{font-size:13px}
+ .stage header{max-width:calc(100% - 160px);left:8px;top:8px;padding:6px}
+ .stage details{top:8px;right:8px}
+ .stage nav{bottom:calc(6px + env(safe-area-inset-bottom));padding:5px;max-width:94%}
+ .stage :is(button,select){padding:8px;margin:2px}
+ .stage aside,.stage[data-layout] aside{display:flex;left:50%;transform:translateX(-50%);max-width:88%;top:auto;bottom:calc(114px + env(safe-area-inset-bottom));white-space:nowrap;padding:4px}
+ .stage article,.stage[data-layout] article{top:102px;left:8px;right:auto;width:calc(100% - 46px);max-height:19%;padding:6px 12px}
+ .stage footer,.stage[data-layout] footer{top:auto;bottom:calc(177px + env(safe-area-inset-bottom));left:8px;right:8px;padding:4px}
+}

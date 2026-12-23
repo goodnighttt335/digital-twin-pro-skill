@@ -1,4 +1,4 @@
-import { Group, Mesh, type Object3D, type Vector3 } from 'three'
+import { Group, Mesh, type Object3D, type PerspectiveCamera, type Vector3 } from 'three'
 
 export interface Part {
   id: string
@@ -10,6 +10,7 @@ export interface Part {
 
 // Each device owns its mesh geometry and materials. Register textures and external handles separately.
 export class Scope {
+  readonly lod = new Set<(camera:PerspectiveCamera)=>void>()
   readonly root = new Group()
   private cleanup = new Set<() => void>()
   private closed = false
@@ -32,6 +33,7 @@ export class Scope {
       try { fn() } catch (e) { console.error(e) }
     }
     this.cleanup.clear()
+    this.lod.clear()
     this.root.clear()
   }
 }
@@ -75,7 +77,7 @@ export class Slot {
         return {...part, origin: part.node.position.clone()}
       })
       this.active = scope
-      return {root: scope.root, parts, update: model.update}
+      return {lod:scope.lod, root: scope.root, parts, update: model.update}
     } catch (error) {
       scope.dispose()
       if (!request.signal.aborted) throw error
