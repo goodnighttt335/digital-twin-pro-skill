@@ -1,6 +1,6 @@
 ---
 name: industrial-digital-twin
-description: Build, extend or audit interactive 3D industrial web applications, training demonstrators and manufacturing simulations using Three.js. Use for 数字孪生、三维工厂、工业设备拆解、水肥一体化、管网追踪、产线仿真、变电站教学、事故场景复盘 and industrial WebGL dashboards. Includes runnable conveyor and fertigation starters, typed ports, topology validation, themes and browser checks.
+description: Build, extend or audit interactive 3D industrial web applications, training demonstrators and manufacturing simulations using Three.js. Use for 数字孪生、三维工厂、工业设备拆解、水肥一体化、管网追踪、产线仿真、变电站教学、事故场景复盘 and industrial WebGL dashboards. Includes a React 19 + strict TypeScript + Zustand + Vite Pro starter, runnable conveyor and fertigation starters, typed ports, topology validation, themes and browser checks.
 license: MIT
 ---
 
@@ -21,12 +21,15 @@ license: MIT
 
 | 需求 | 入口 |
 |---|---|
-| 流体、管网、可交互控制台或全新高品质 UI | `node scripts/init-project.mjs farm <新目录>` |
+| 正式新工程、多设备、长期维护 | `node scripts/init-project.mjs pro <新目录>`，阅读 [Pro 指南](references/12-pro.md) |
+| 轻量离线流体、管网、可交互控制台 | `node scripts/init-project.mjs farm <新目录>` |
 | 离散输送、节拍、透视、分层拆装 | `node scripts/init-project.mjs line <新目录>` |
 | 现有项目 | 按需接入 runtime/ 模块，勿覆盖用户已有文件 |
 | 其他领域 | 借用交互外壳，根据领域自行实现模型和验证，不要把输送线当通用解 |
 
-在生成目录中运行 `npm ci`、`npm test`、`npm run build`。首次安装需要依赖可用。离线交付使用 dist/farm.html 或 dist/twin.html。修改源代码后重建。安装包和演示均不自动连接企业系统。
+新建正式项目默认 Pro。已有工程优先沿用原结构。Pro 生成空工作台，按用户需求注册设备、编写业务逻辑并验证实际场景。不要将空壳当作最终交付。使用 npm run dev 开发，npm run test:browser 验收，通过 HTTP 发布 dist。后文 farm 布局与单文件工具只作参考。
+
+Lite 模式沿用 farm 和 line。在生成目录中运行 `npm ci`、`npm test`、`npm run build`。首次安装需要依赖可用。离线交付使用 dist/farm.html 或 dist/twin.html。修改源代码后重建。安装包和演示均不自动连接企业系统。
 
 ## 3 · 先建立模型，再连接画面
 
@@ -38,7 +41,7 @@ license: MIT
 
 - 做展台、看板、设备讲解或风格选型时，先读[20 套设备布局](references/11-layouts.md)。主动提供与任务匹配的不同构图，复用指定的 L01–L20。把布局 L、主题 U、材质 M 分开记录，按项目运行时支持的字段实现，禁止只换配色冒充新布局。
 
-- 首选一个可操作主场景、一个可收起的详情区和少量常驻控制。先阅读 [交互工作台](references/10-workbench.md)。默认以 examples/farm 为界面参考，勿沿用简单示例的全部布局。明确要求大屏或专用 HUD 时再选用 [旧版专项模式](references/04-ui-hud-and-interactions.md)。
+- 首选一个可操作主场景、一个可收起的详情区和少量常驻控制。先阅读 [交互工作台](references/10-workbench.md)。Lite 默认以 examples/farm 为界面参考，勿沿用简单示例的全部布局。明确要求大屏或专用 HUD 时再选用 [旧版专项模式](references/04-ui-hud-and-interactions.md)。
 - 需要高质量资产时按需读取 [材质建议](references/01-visual-pbr-anti-plastic.md)、[空间层次](references/02-scene-layout-3-layers.md)、templates/surfaces.ts、industrialProps.ts、stationTags.ts、brushedCladding.ts（拉丝不锈钢/紫铜程序化贴图）、blueprintGhost.ts（普鲁士蓝原位幽灵拆解与径向波纹）、nvgLocator.ts（战术夜视居中锁定）。保持尺度、支撑、间距和用途可信。颜色、曝光和后处理按真实材质与参考画面调整。
 - 先分开记录界面 U 和模型 M，再决定是否启用原位幽灵、夜视等状态。只指定一项时保留另一项，新项目可先试 U1 × M1。读取[独立风格表](references/07-style-presets.md)，用 runtime/styles.mjs 的 applyUI 和 applyModel 分开接线。固定机位分别切换，确认换 UI 不改材质，换模型不改面板。保留用户指定参数，独家资产另核权限。
 - 原位透视保留上下游。拖动不得误选，选择、复位、镜头回退、隐藏面板都需实际可用。强制检查小屏和深浅色对比。
@@ -50,5 +53,5 @@ license: MIT
 ## 6 · 交付证据
 
 - [验收契约](references/08-validation.md) 说明检查范围。运行实际项目构建、模型测试、静态检查和浏览器操作。按修改后的业务更新断言，记录入口、参数、正常结果与至少一个失败反例。未覆盖的项目明确说明。
-- 仅 line 工程内置浏览器测试，可运行 `npm run browser`（首次 `npx playwright install chromium` 或设置 BROWSER_CHANNEL=msedge）。在项目目录运行 `node scripts/audit_twin.mjs examples/farm` 或指定实际源目录。静态提示需逐项判断。
+- Pro 执行 `npm run test:browser`，line 执行 `npm run browser`（首次 `npx playwright install chromium` 或设置 BROWSER_CHANNEL=msedge）。在项目目录运行 `node scripts/audit_twin.mjs examples/farm` 或指定实际源目录。静态提示需逐项判断。
 - 检查桌面和窄屏截图，至少覆盖首帧、操作后的变化和复位。检查断网启动、浏览器错误和无效按钮。提供源码位置、启动方式、离线入口与限制，不宣称完成未测试的功能。

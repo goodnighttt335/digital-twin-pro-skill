@@ -4,13 +4,30 @@ import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const [starter,destination]=process.argv.slice(2);
-if(!['farm','line'].includes(starter)||!destination){
-  console.error('node scripts/init-project.mjs <farm|line> <new-directory>');
+if(!['farm','line','pro'].includes(starter)||!destination){
+  console.error('node scripts/init-project.mjs <farm|line|pro> <new-directory>');
   process.exit(2);
 }
 const target=resolve(destination);
 // Refuse all existing destinations. Only copy explicit files, never nearby project assets.
 mkdirSync(target);
+if (starter === 'pro') {
+  const manifest = [
+    'index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts',
+    'src/main.tsx','src/store.ts','src/viewer.module.css','src/devices/index.ts',
+    'src/engine/device.ts','src/engine/viewer.ts','tests/core.test.ts','tests/browser.mjs'
+  ];
+  for (const file of manifest) {
+    mkdirSync(dirname(join(target,file)),{recursive:true});
+    copyFileSync(join(root,'starters/pro',file),join(target,file));
+  }
+  copyFileSync(join(root,'templates/simClock.ts'),join(target,'src/clock.ts'));
+  copyFileSync(join(root,'references/12-pro.md'),join(target,'README.md'));
+  copyFileSync(join(root,'LICENSE'),join(target,'LICENSE'));
+  writeFileSync(join(target,'.gitignore'),'node_modules/\ndist/\n.env*\n');
+  console.log('Created',target,'Run npm ci && npm run dev');
+  process.exit(0);
+}
 const files=['package-lock.json','scripts/audit_twin.mjs','scripts/route.mjs','domains/index.mjs',
   'scripts/record_virtual_clock.mjs','scripts/verify_sim_template.mjs','templates/simClock.ts'];
 const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));

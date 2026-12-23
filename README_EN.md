@@ -31,6 +31,10 @@
 
 ---
 
+## Pro starter
+
+From the skill directory run `node scripts/init-project.mjs pro my-twin`, then run `npm ci` and `npm run dev` inside my-twin. The empty React 19, strict TypeScript, Zustand, Vite and native Three.js viewer supports device registration, picking, labels and exploded views. See the [integration guide (Chinese)](skills/industrial-digital-twin/references/12-pro.md). The farm and line starters still build offline HTML.
+
 ## Why Digital Twin Pro Skill?
 
 Out of the box, most LLMs generate 3D industrial web apps that suffer from the exact same failure modes:
