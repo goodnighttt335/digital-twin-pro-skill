@@ -35,6 +35,10 @@
 
 ---
 
+## Pro 工程模板
+
+正式工程使用 React 19、严格 TypeScript、Zustand、Vite 和原生 Three.js。在技能目录运行 `node scripts/init-project.mjs pro my-twin`，进入新目录执行 `npm ci` 和 `npm run dev`。默认打开空场景，按 [设备接入指南](skills/industrial-digital-twin/references/12-pro.md) 注册模型，即可使用拾取、高亮、跟随标签和拆解复装。原有 farm 和 line 保留单文件交付。
+
 ## 从独立工程开始
 
 Node 22.18+。以下命令在仓库根目录运行，目标必须为新目录。已有项目可按需接入模块。
