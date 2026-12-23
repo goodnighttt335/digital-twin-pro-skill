@@ -44,3 +44,37 @@ test('reject unbound parts and clean up',async()=>{
   }})).rejects.toThrow()
   expect(cleanup).toHaveBeenCalledOnce()
 })
+
+import { detail,batch,levels } from '../src/engine/scale'
+import { highlight } from '../src/engine/motion'
+import { BoxGeometry, Matrix4, MeshStandardMaterial, PerspectiveCamera } from 'three'
+
+test('detail changes only outside hysteresis bands',()=>{
+  expect(detail(.09,'high')).toBe('high')
+  expect(detail(.09,'medium')).toBe('medium')
+  expect(detail(.024,'medium')).toBe('medium')
+  expect(detail(.024,'far')).toBe('far')
+  const s=new Scope(), camera=new PerspectiveCamera(45,1)
+  const nodes={high:new Group(),medium:new Group(),far:new Group()}
+  levels(s,1,nodes)
+  for(const [distance,visible] of [[3,nodes.high],[20,nodes.medium],[500,nodes.far]] as const) {
+    camera.position.z=distance
+    s.lod.forEach(fn=>fn(camera))
+    expect(Object.values(nodes).filter(n=>n.visible)).toEqual([visible])
+  }
+  s.dispose()
+  expect(s.lod.size).toBe(0)
+})
+test('instancing and reversible highlighting preserve source materials',()=>{
+  const s=new Scope(), original=new MeshStandardMaterial()
+  const mesh=batch(s,new BoxGeometry(),original,[new Matrix4(),new Matrix4().makeTranslation(1,0,0)])
+  expect(mesh.count).toBe(2)
+  const tint=highlight()
+  tint.set(mesh)
+  expect(mesh.material).not.toBe(original)
+  tint.clear()
+  expect(mesh.material).toBe(original)
+  const release=vi.spyOn(mesh,'dispose')
+  s.dispose()
+  expect(release).toHaveBeenCalledOnce()
+})
