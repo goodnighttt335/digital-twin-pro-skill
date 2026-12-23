@@ -39,6 +39,8 @@ Lite 模式沿用 farm 和 line。在生成目录中运行 `npm ci`、`npm test`
 
 ## 4 · 空间表现与交互
 
+- Pro 内置 L01–L20 实时布局、U1–U6 主题和 M1–M8 材质。使用生成目录的 src/layouts.ts 与 src/presets.mjs。按 [质量验收](references/13-quality.md) 选择 Q1–Q4、记录资产授权并检查预算。展示主体建议 Q3，关键特写按资料可用性升级到 Q4。
+
 - 做展台、看板、设备讲解或风格选型时，先读[20 套设备布局](references/11-layouts.md)。主动提供与任务匹配的不同构图，复用指定的 L01–L20。把布局 L、主题 U、材质 M 分开记录，按项目运行时支持的字段实现，禁止只换配色冒充新布局。
 
 - 首选一个可操作主场景、一个可收起的详情区和少量常驻控制。先阅读 [交互工作台](references/10-workbench.md)。Lite 默认以 examples/farm 为界面参考，勿沿用简单示例的全部布局。明确要求大屏或专用 HUD 时再选用 [旧版专项模式](references/04-ui-hud-and-interactions.md)。
